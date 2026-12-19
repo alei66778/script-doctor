@@ -3,21 +3,38 @@
 [中文](#中文) | [English](#english)
 
 ## 中文
-诊断短剧AI稿三大通病，逐处定位+改写，提高过稿概率（不保证过稿）。
-1. **剧情简介病**：概括叙述没画面，心理描写代替场景
-2. **情绪词堆砌**：崩溃、心如刀割代替动作台词
-3. **爽点不够狠**：反击温和，对方没代价，局面没反转
 
-**用法**：在线版 https://alei66778.github.io/script-doctor/ 上传剧本生成诊断指令；或下载 SKILL.md 装到你的AI，说「诊断剧本」。
-姊妹项目：[剧本价值评估台](https://github.com/alei66778/script-value-evaluator)
+**这是什么**：一个免费工具，专门检查短剧剧本为什么被编辑拒稿。把你的剧本传上去，它逐处找出问题并给出改写示例。
+
+**它查三个最常见的问题**：
+1. **像剧情简介，没画面**——通篇概括叙述、心理描写，导演没法拍。例：「她心里很委屈」→ 改成动作台词场景
+2. **情绪词堆砌**——崩溃、心如刀割、泪如雨下，演员没法演。换成手抖、摔杯、沉默
+3. **爽点不够狠**——反击太温和，对方没慌没损失，观众不解气。加代价、加围观、加失态
+
+**怎么用（不用装软件）**：
+1. 打开在线版：https://alei66778.github.io/script-doctor/
+2. 上传剧本文件（txt/docx/pdf 都行）或直接粘贴
+3. 点「生成诊断指令」，复制后发给任意AI（豆包/ChatGPT/Muse），得到逐处诊断+改写
+
+**装到自己AI里**：下载 SKILL.md 放进你的AI技能目录，说「诊断剧本」即可。
+
+**说明**：提高过稿概率，不保证过稿。姊妹项目：[剧本价值评估台](https://github.com/alei66778/script-value-evaluator)（评估剧本值多少钱）
 
 ## English
-Diagnoses the three classic AI-script problems in short dramas, locates each instance and rewrites it. Raises your odds with editors (no guarantee).
-1. **Synopsis syndrome**: summary narration with no shootable scenes, inner monologue instead of action
-2. **Emotion-word stacking**: "devastated, heartbroken" labels instead of action and dialogue
-3. **Weak payoff**: polite comebacks, antagonist pays no price, no reversal
 
-**Usage**: Online version https://alei66778.github.io/script-doctor/ — upload a script, get a diagnosis prompt for any AI. Or install SKILL.md into your AI agent.
-Sister project: [Script Value Evaluator](https://github.com/alei66778/script-value-evaluator)
+**What is this**: A free tool that checks why short-drama scripts get rejected by editors. Upload your script; it locates each problem and shows rewrites.
+
+**The three problems it catches**:
+1. **Synopsis syndrome** — summary narration and inner monologue, nothing shootable
+2. **Emotion-word stacking** — "devastated, heartbroken" labels instead of action and dialogue
+3. **Weak payoff** — polite comebacks, the antagonist pays no price, no reversal
+
+**How to use (no install)**:
+1. Open https://alei66778.github.io/script-doctor/
+2. Upload your script file (txt/docx/pdf) or paste the text
+3. Generate the diagnosis prompt, copy it to any AI, get instance-by-instance diagnosis and rewrites
+
+**Install as a skill**: download SKILL.md into your AI agent's skills folder.
+Raises your odds; no guarantee of acceptance. Sister project: [Script Value Evaluator](https://github.com/alei66778/script-value-evaluator)
 
 MIT License
