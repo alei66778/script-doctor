@@ -38,3 +38,10 @@
 Raises your odds; no guarantee of acceptance. Sister project: [Script Value Evaluator](https://github.com/alei66778/script-value-evaluator)
 
 MIT License
+
+## v3 功能 / Features
+真人感六维评分、改前改后对比、二次诊断、投稿包、语音试读、爆款对标、多平台口径、历史趋势、项目包zip。
+在线版与 Muse 空间版同画面同流程：https://alei66778.github.io/script-doctor/
+Muse 用户：把 SPACE-REBUILD.md 发给你的 Muse 即可重建同款空间。
+GPT/其他AI：把 SKILL.md 发给它，说「诊断剧本」。
+数据来源见 research.md / research-oss.md，更新日志见 CHANGELOG.md。
