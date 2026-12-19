@@ -35,16 +35,33 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{min-height:44px;cursor:pointer}
 .wrap{max-width:880px;margin:0 auto;padding:20px 16px 56px}
 
+/* 语言切换 */
+.topbar{display:flex;justify-content:flex-end;padding-top:4px}
+.langswitch{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--panel)}
+.langswitch button{border:none;background:none;padding:8px 18px;font-size:14px;font-weight:600;color:var(--muted);min-height:40px}
+.langswitch button.on{background:var(--red);color:#fff}
+@media (prefers-color-scheme: dark){.langswitch button.on{color:#1a0f0f}}
+
 /* 头部 */
-.hero{padding:26px 4px 8px}
+.hero{padding:18px 4px 8px}
 .hero.tag{display:inline-block;font-size:13px;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:2px 12px;font-weight:600;letter-spacing:.04em}
 .hero h1{font-size:clamp(30px,6vw,44px);line-height:1.2;margin:14px 0 10px;font-weight:800}
 .hero h1.pen{color:var(--red)}
-.hero p{margin:0;color:var(--muted);font-size:16px;max-width:640px}
-.hero.warn{margin-top:14px;font-size:14px;color:var(--amber);background:var(--amber-soft);border-radius:10px;padding:10px 14px;max-width:640px}
+.hero p{margin:0;color:var(--muted);font-size:16px;max-width:680px}
+.hero.warn{margin-top:14px;font-size:14px;color:var(--amber);background:var(--amber-soft);border-radius:10px;padding:10px 14px;max-width:680px}
+
+/* 介绍 */
+.intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:20px}
+.intro.block{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.intro h2{font-size:16px;margin:0 0 8px;color:var(--red)}
+.intro p{margin:0;font-size:14px;color:var(--muted)}
+.intro p b{color:var(--ink)}
+.intro ul{margin:0;padding-left:18px;font-size:14px;color:var(--muted)}
+.intro li{margin:4px 0}
+.intro li b{color:var(--ink)}
 
 /* 步骤 */
-.steps{display:flex;gap:8px;margin:22px 0 6px;flex-wrap:wrap}
+.steps{display:flex;gap:8px;margin:16px 0 6px;flex-wrap:wrap}
 .step{flex:1 1 200px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
 .step b{display:block;font-size:15px}
 .step span{font-size:13.5px;color:var(--muted)}
@@ -144,146 +161,177 @@ footer{margin-top:34px;color:var(--muted);font-size:13.5px;text-align:center;lin
 <body>
 <div class="wrap">
 
+<div class="topbar">
+<div class="langswitch" role="group" aria-label="Language / 语言">
+<button type="button" id="langZh" class="on">中文</button>
+<button type="button" id="langEn">English</button>
+</div>
+</div>
+
 <header class="hero">
-<span class="tag">短剧 AI 稿诊断</span>
-<h1>剧本医生<span class="pen">。</span><br>先治病，再投稿。</h1>
-<p>编辑拒 AI 稿，翻来覆去就三个问题：像剧情简介没画面、情绪词堆砌、爽点不够狠。把剧本放进来，生成一份诊断指令，粘贴给任意 AI，就能逐处定位问题并拿到改写。</p>
-<p class="warn">说在前面：诊断只能提高过稿概率，<b>不保证过稿</b>。谁承诺百分百过稿，谁在吹牛。</p>
+<span class="tag" data-i18n="tag">短剧 AI 稿诊断</span>
+<h1 data-i18n-html="h1">剧本医生<span class="pen">。</span><br>先治病，再投稿。</h1>
+<p data-i18n="heroP">编辑拒 AI 稿，翻来覆去就三个问题：像剧情简介没画面、情绪词堆砌、爽点不够狠。把剧本放进来，生成一份诊断指令，粘贴给任意 AI，就能逐处定位问题并拿到改写。</p>
+<p class="warn" data-i18n-html="warn">说在前面：诊断只能提高过稿概率，<b>不保证过稿</b>。谁承诺百分百过稿，谁在吹牛。</p>
 </header>
 
+<!-- 介绍：这是什么 / 查什么 / 怎么用 -->
+<section class="intro">
+<div class="block">
+<h2 data-i18n="introWhatT">这是什么</h2>
+<p data-i18n-html="introWhat">一个免费的单页工具，专给<b>短剧编剧</b>用。AI 写出来的剧本常有三类毛病，编辑一眼就能看出来、直接拒稿。这个工具把三类毛病的诊断标准打包成一条指令，你粘贴给任意 AI，它就按标准逐集检查你的剧本、指出问题、给出改写。</p>
+</div>
+<div class="block">
+<h2 data-i18n="introCheckT">查什么</h2>
+<ul>
+<li data-i18n-html="introCheck1"><b>剧情简介病</b>：概括代替场景、心理描写、时间跳跃，读完脑子里没画面。</li>
+<li data-i18n-html="introCheck2"><b>情绪词堆砌病</b>：崩溃、心如刀割、泪如雨下，用情绪标签代替表演。</li>
+<li data-i18n-html="introCheck3"><b>爽点不够狠病</b>：反击温和、对方没代价、没围观，观众不解气。</li>
+</ul>
+</div>
+<div class="block">
+<h2 data-i18n="introHowT">怎么用</h2>
+<ul>
+<li data-i18n-html="introHow1"><b>放入剧本</b>：上传文件（任意格式，含 zip）或直接粘贴文本。</li>
+<li data-i18n-html="introHow2"><b>生成指令</b>：选诊断深度和改写力度，点生成。</li>
+<li data-i18n-html="introHow3"><b>粘贴给 AI</b>：ChatGPT、Claude、DeepSeek、豆包、Kimi 都行，报告直接出在那边。</li>
+</ul>
+</div>
+</section>
+
 <div class="steps">
-<div class="step"><span class="n">1</span><b>放入剧本</b><span>上传文件或直接粘贴文本，本地解析，不上传服务器</span></div>
-<div class="step"><span class="n">2</span><b>生成诊断指令</b><span>三大诊断标准 + 输出格式，自动拼好</span></div>
-<div class="step"><span class="n">3</span><b>粘贴给 AI</b><span>ChatGPT、Claude、DeepSeek、豆包、Kimi 都行</span></div>
+<div class="step"><span class="n">1</span><b data-i18n="step1T">放入剧本</b><span data-i18n="step1">上传文件或直接粘贴文本，本地解析，不上传服务器</span></div>
+<div class="step"><span class="n">2</span><b data-i18n="step2T">生成诊断指令</b><span data-i18n="step2">三大诊断标准 + 输出格式，自动拼好</span></div>
+<div class="step"><span class="n">3</span><b data-i18n="step3T">粘贴给 AI</b><span data-i18n="step3">ChatGPT、Claude、DeepSeek、豆包、Kimi 都行</span></div>
 </div>
 
 <!-- 剧本输入 -->
 <section class="panel">
-<h2>放入剧本</h2>
-<p class="sub">支持 txt / md / docx / pdf / srt，可多选、可拖拽。文件只在你的浏览器里解析。</p>
+<h2 data-i18n="inputT">放入剧本</h2>
+<p class="sub" data-i18n="inputSub">任意格式都能传：txt / md / docx / pdf / srt / zip 等，可多选、可拖拽。zip 会自动解包，把里面的文字文件合并导入。文件只在你的浏览器里解析。</p>
 
 <div class="drop" id="drop" role="button" tabindex="0" aria-label="上传剧本文件">
-<div class="big">点击选择文件，或把文件拖到这里</div>
-<div class="small">txt · md · docx · pdf · srt（可多选）</div>
-<input type="file" id="fileInput" multiple accept=".txt,.md,.markdown,.docx,.pdf,.srt,text/plain">
+<div class="big" data-i18n="dropBig">点击选择文件，或把文件拖到这里</div>
+<div class="small" data-i18n="dropSmall">所有格式 · 含 zip（可多选）</div>
+<input type="file" id="fileInput" multiple>
 </div>
 <div class="filelist" id="fileList"></div>
 
-<textarea id="script" placeholder="也可以直接把剧本文本粘贴到这里……&#10;&#10;第1集&#10;……"></textarea>
+<textarea id="script" data-i18n-ph="scriptPh" placeholder="也可以直接把剧本文本粘贴到这里……"></textarea>
 <div class="meta">
-<span>字数 <b id="charCount">0</b></span>
-<span>识别集数 <b id="epCount">0</b></span>
-<span id="scriptHint">放入剧本后，这里会先做一次本地预检</span>
+<span><span data-i18n="charLabel">字数</span> <b id="charCount">0</b></span>
+<span><span data-i18n="epLabel">识别集数</span> <b id="epCount">0</b></span>
+<span id="scriptHint"></span>
 </div>
 
 <div class="scan" id="scan">
-<h3>本地预检（词表扫描，粗看一眼）</h3>
+<h3 data-i18n="scanT">本地预检（词表扫描，粗看一眼）</h3>
 <div class="row">
-<div class="cell c2"><b id="scanEmotion">0</b>情绪词命中 · 每千字 <span id="scanDensity">0</span> 个</div>
-<div class="cell c1"><b id="scanPsych">0</b>心理描写词（心里想 / 感到 / 内心…）</div>
-<div class="cell c3"><b id="scanJump">0</b>时间跳跃词（几天后 / 与此同时…）</div>
+<div class="cell c2"><b id="scanEmotion">0</b><span data-i18n="scanEmotionL">情绪词命中 · 每千字</span> <span id="scanDensity">0</span> <span data-i18n="scanPer">个</span></div>
+<div class="cell c1"><b id="scanPsych">0</b><span data-i18n="scanPsychL">心理描写词（心里想 / 感到 / 内心…）</span></div>
+<div class="cell c3"><b id="scanJump">0</b><span data-i18n="scanJumpL">时间跳跃词（几天后 / 与此同时…）</span></div>
 </div>
 <p class="hits" id="scanHits"></p>
-<p class="note">预检只是数词，判断不了爽点够不够狠。完整诊断要靠下面生成的指令。</p>
+<p class="note" data-i18n="scanNote">预检只是数词，判断不了爽点够不够狠。完整诊断要靠下面生成的指令。</p>
 </div>
 </section>
 
 <!-- 选项 + 生成 -->
 <section class="panel">
-<h2>生成诊断指令</h2>
-<p class="sub">选好诊断方式，点生成，再复制粘贴给 AI。</p>
+<h2 data-i18n="genT">生成诊断指令</h2>
+<p class="sub" data-i18n="genSub">选好诊断方式，点生成，再复制粘贴给 AI。</p>
 <div class="opts">
-<label>诊断深度
+<label><span data-i18n="optDepthL">诊断深度</span>
 <select id="optDepth">
-<option value="逐集精诊">逐集精诊（推荐）</option>
-<option value="快速体检">快速体检（只看前3集+抽查）</option>
+<option value="逐集精诊" data-i18n="optDepth1">逐集精诊（推荐）</option>
+<option value="快速体检" data-i18n="optDepth2">快速体检（只看前3集+抽查）</option>
 </select>
 </label>
-<label>改写力度
+<label><span data-i18n="optRewriteL">改写力度</span>
 <select id="optRewrite">
-<option value="诊断+改写示例">诊断 + 改写示例（推荐）</option>
-<option value="只诊断不改写">只诊断，不改写</option>
-<option value="诊断后直接改稿">诊断后直接给改后稿</option>
+<option value="诊断+改写示例" data-i18n="optRewrite1">诊断 + 改写示例（推荐）</option>
+<option value="只诊断不改写" data-i18n="optRewrite2">只诊断，不改写</option>
+<option value="诊断后直接改稿" data-i18n="optRewrite3">诊断后直接给改后稿</option>
 </select>
 </label>
-<label>目标平台
+<label><span data-i18n="optPlatformL">目标平台</span>
 <select id="optPlatform">
-<option value="红果短剧">红果短剧</option>
-<option value="抖音短剧">抖音短剧</option>
-<option value="通用/未定">通用 / 未定</option>
+<option value="红果短剧" data-i18n="optPlatform1">红果短剧</option>
+<option value="抖音短剧" data-i18n="optPlatform2">抖音短剧</option>
+<option value="通用/未定" data-i18n="optPlatform3">通用 / 未定</option>
 </select>
 </label>
-<label>题材（选填）
-<input id="optGenre" type="text" placeholder="如：县城逆袭 / 豪门复仇 / 甜宠">
+<label><span data-i18n="optGenreL">题材（选填）</span>
+<input id="optGenre" type="text" data-i18n-ph="optGenrePh" placeholder="如：县城逆袭 / 豪门复仇 / 甜宠">
 </label>
 </div>
 <div class="actions">
-<button class="btn primary" id="genBtn">生成诊断指令</button>
-<button class="btn" id="copyBtn" disabled>复制指令</button>
-<button class="btn ghost" id="dlBtn" disabled>下载.md</button>
-<span class="toast" id="toast">已复制，去粘贴给 AI 吧</span>
+<button class="btn primary" id="genBtn" data-i18n="genBtn">生成诊断指令</button>
+<button class="btn" id="copyBtn" disabled data-i18n="copyBtn">复制指令</button>
+<button class="btn ghost" id="dlBtn" disabled data-i18n="dlBtn">下载.md</button>
+<span class="toast" id="toast" data-i18n="toast">已复制，去粘贴给 AI 吧</span>
 </div>
-<textarea id="output" readonly placeholder="生成的诊断指令会出现在这里……"></textarea>
+<textarea id="output" readonly data-i18n-ph="outputPh" placeholder="生成的诊断指令会出现在这里……"></textarea>
 </section>
 
 <!-- 三大病 -->
 <section>
 <div class="diseases">
 <article class="disease">
-<span class="no">病症一</span>
-<h3>剧情简介病</h3>
-<p><b>症状：</b>概括叙述代替场景；「她心里想」「他感到」；「几天后」一笔带过。编辑看完脑子里没有画面。</p>
-<p><b>检查：</b>逐段标「可拍 / 不可拍」，算不可拍占比。</p>
-<div class="fix"><b>治法：</b>概括句 → 具体场景（地点 + 动作 + 一句台词）；心理 → 外化动作；跳跃 → 用事件衔接。</div>
+<span class="no" data-i18n="d1no">病症一</span>
+<h3 data-i18n="d1t">剧情简介病</h3>
+<p data-i18n-html="d1sym"><b>症状：</b>概括叙述代替场景；「她心里想」「他感到」；「几天后」一笔带过。编辑看完脑子里没有画面。</p>
+<p data-i18n-html="d1check"><b>检查：</b>逐段标「可拍 / 不可拍」，算不可拍占比。</p>
+<div class="fix" data-i18n-html="d1fix"><b>治法：</b>概括句 → 具体场景（地点 + 动作 + 一句台词）；心理 → 外化动作；跳跃 → 用事件衔接。</div>
 </article>
 <article class="disease">
-<span class="no">病症二</span>
-<h3>情绪词堆砌病</h3>
-<p><b>症状：</b>崩溃、心如刀割、泪如雨下、怒火中烧——用情绪标签代替表演，演员没法演。</p>
-<p><b>检查：</b>情绪词逐处定位，算每千字密度。</p>
-<div class="fix"><b>治法：</b>每个情绪词换成一个动作 + 一句台词 + 一个环境细节。手抖、摔杯、沉默三秒。</div>
+<span class="no" data-i18n="d2no">病症二</span>
+<h3 data-i18n="d2t">情绪词堆砌病</h3>
+<p data-i18n-html="d2sym"><b>症状：</b>崩溃、心如刀割、泪如雨下、怒火中烧——用情绪标签代替表演，演员没法演。</p>
+<p data-i18n-html="d2check"><b>检查：</b>情绪词逐处定位，算每千字密度。</p>
+<div class="fix" data-i18n-html="d2fix"><b>治法：</b>每个情绪词换成一个动作 + 一句台词 + 一个环境细节。手抖、摔杯、沉默三秒。</div>
 </article>
 <article class="disease">
-<span class="no">病症三</span>
-<h3>爽点不够狠病</h3>
-<p><b>症状：</b>反击温和、讲道理收尾；对方没慌、没损失；局面没反过来，主角赢得太轻松。</p>
-<p><b>检查：</b>每集爽点定位；对方代价（丢脸 / 丢钱 / 丢人 / 丢势）；围观者反应。</p>
-<div class="fix"><b>治法：</b>加代价、加围观、加对方失态；反击句改短改狠；结尾留更大的钩子。</div>
+<span class="no" data-i18n="d3no">病症三</span>
+<h3 data-i18n="d3t">爽点不够狠病</h3>
+<p data-i18n-html="d3sym"><b>症状：</b>反击温和、讲道理收尾；对方没慌、没损失；局面没反过来，主角赢得太轻松。</p>
+<p data-i18n-html="d3check"><b>检查：</b>每集爽点定位；对方代价（丢脸 / 丢钱 / 丢人 / 丢势）；围观者反应。</p>
+<div class="fix" data-i18n-html="d3fix"><b>治法：</b>加代价、加围观、加对方失态；反击句改短改狠；结尾留更大的钩子。</div>
 </article>
 </div>
 </section>
 
 <!-- 示例对照 -->
 <section class="panel">
-<h2>改写长什么样</h2>
-<p class="sub">三处典型对照。诊断指令会要求 AI 按这个标准逐处改。</p>
+<h2 data-i18n="exT">改写长什么样</h2>
+<p class="sub" data-i18n="exSub">三处典型对照。诊断指令会要求 AI 按这个标准逐处改。</p>
 
 <div class="example">
-<div class="head">情绪词堆砌 → 动作 + 台词</div>
+<div class="head" data-i18n="ex1h">情绪词堆砌 → 动作 + 台词</div>
 <div class="cols">
-<div class="col bad"><span class="lab">改前</span>她听到这个消息，瞬间崩溃，心如刀割，泪如雨下，整个人陷入了深深的绝望之中。</div>
-<div class="col good"><span class="lab">改后</span>她手里的碗掉在地上，碎了。她没去捡，盯着他：「你再说一遍。」眼泪掉下来，她抬手抹掉，又掉下来。</div>
-</div>
-</div>
-
-<div class="example">
-<div class="head">剧情简介 → 能拍的戏</div>
-<div class="cols">
-<div class="col bad"><span class="lab">改前</span>几天后，张三经过一番努力，终于说服了村里人，大家对他的态度慢慢发生了转变。</div>
-<div class="col good"><span class="lab">改后</span>村口小卖部。张三把一摞欠条拍在柜台上：「谁家去年赊的账，今天我全免了。」围着的人一下没了声。老李头第一个站起来：「三儿，叔跟你干。」</div>
+<div class="col bad"><span class="lab" data-i18n="before">改前</span><span data-i18n="ex1bad">她听到这个消息，瞬间崩溃，心如刀割，泪如雨下，整个人陷入了深深的绝望之中。</span></div>
+<div class="col good"><span class="lab" data-i18n="after">改后</span><span data-i18n="ex1good">她手里的碗掉在地上，碎了。她没去捡，盯着他：「你再说一遍。」眼泪掉下来，她抬手抹掉，又掉下来。</span></div>
 </div>
 </div>
 
 <div class="example">
-<div class="head">爽点不够狠 → 加代价、加围观</div>
+<div class="head" data-i18n="ex2h">剧情简介 → 能拍的戏</div>
 <div class="cols">
-<div class="col bad"><span class="lab">改前</span>面对经理的刁难，她据理力争，经理被说得哑口无言，只好让她通过了方案。</div>
-<div class="col good"><span class="lab">改后</span>她把录音笔放到会议桌上，按下播放——经理昨晚索贿的话响彻会议室。满屋子人齐刷刷看向经理。经理脸白了，伸手去抢，她先一步收回：「王总，这份，我发您邮箱了。」</div>
+<div class="col bad"><span class="lab" data-i18n="before">改前</span><span data-i18n="ex2bad">几天后，张三经过一番努力，终于说服了村里人，大家对他的态度慢慢发生了转变。</span></div>
+<div class="col good"><span class="lab" data-i18n="after">改后</span><span data-i18n="ex2good">村口小卖部。张三把一摞欠条拍在柜台上：「谁家去年赊的账，今天我全免了。」围着的人一下没了声。老李头第一个站起来：「三儿，叔跟你干。」</span></div>
+</div>
+</div>
+
+<div class="example">
+<div class="head" data-i18n="ex3h">爽点不够狠 → 加代价、加围观</div>
+<div class="cols">
+<div class="col bad"><span class="lab" data-i18n="before">改前</span><span data-i18n="ex3bad">面对经理的刁难，她据理力争，经理被说得哑口无言，只好让她通过了方案。</span></div>
+<div class="col good"><span class="lab" data-i18n="after">改后</span><span data-i18n="ex3good">她把录音笔放到会议桌上，按下播放——经理昨晚索贿的话响彻会议室。满屋子人齐刷刷看向经理。经理脸白了，伸手去抢，她先一步收回：「王总，这份，我发您邮箱了。」</span></div>
 </div>
 </div>
 </section>
 
-<footer>
+<footer data-i18n-html="footer">
 剧本医生 · 诊断提高过稿概率，不保证过稿<br>
 文件在本地浏览器解析，不上传任何服务器
 </footer>
@@ -296,10 +344,191 @@ footer{margin-top:34px;color:var(--muted);font-size:13.5px;text-align:center;lin
 var $=function(id){return document.getElementById(id)};
 var scriptEl=$("script"), outputEl=$("output");
 
+/* ---------- 双语 ---------- */
+var lang="zh";
+var I18N={
+zh:{
+title:"剧本医生 · 短剧AI稿诊断",
+desc:"诊断短剧AI稿三大问题：剧情简介没画面、情绪词堆砌、爽点不够狠。上传剧本，生成诊断指令。",
+tag:"短剧 AI 稿诊断",
+h1:"剧本医生<span class=\"pen\">。</span><br>先治病，再投稿。",
+heroP:"编辑拒 AI 稿，翻来覆去就三个问题：像剧情简介没画面、情绪词堆砌、爽点不够狠。把剧本放进来，生成一份诊断指令，粘贴给任意 AI，就能逐处定位问题并拿到改写。",
+warn:"说在前面：诊断只能提高过稿概率，<b>不保证过稿</b>。谁承诺百分百过稿，谁在吹牛。",
+introWhatT:"这是什么",
+introWhat:"一个免费的单页工具，专给<b>短剧编剧</b>用。AI 写出来的剧本常有三类毛病，编辑一眼就能看出来、直接拒稿。这个工具把三类毛病的诊断标准打包成一条指令，你粘贴给任意 AI，它就按标准逐集检查你的剧本、指出问题、给出改写。",
+introCheckT:"查什么",
+introCheck1:"<b>剧情简介病</b>：概括代替场景、心理描写、时间跳跃，读完脑子里没画面。",
+introCheck2:"<b>情绪词堆砌病</b>：崩溃、心如刀割、泪如雨下，用情绪标签代替表演。",
+introCheck3:"<b>爽点不够狠病</b>：反击温和、对方没代价、没围观，观众不解气。",
+introHowT:"怎么用",
+introHow1:"<b>放入剧本</b>：上传文件（任意格式，含 zip）或直接粘贴文本。",
+introHow2:"<b>生成指令</b>：选诊断深度和改写力度，点生成。",
+introHow3:"<b>粘贴给 AI</b>：ChatGPT、Claude、DeepSeek、豆包、Kimi 都行，报告直接出在那边。",
+step1T:"放入剧本",step1:"上传文件或直接粘贴文本，本地解析，不上传服务器",
+step2T:"生成诊断指令",step2:"三大诊断标准 + 输出格式，自动拼好",
+step3T:"粘贴给 AI",step3:"ChatGPT、Claude、DeepSeek、豆包、Kimi 都行",
+inputT:"放入剧本",
+inputSub:"任意格式都能传：txt / md / docx / pdf / srt / zip 等，可多选、可拖拽。zip 会自动解包，把里面的文字文件合并导入。文件只在你的浏览器里解析。",
+dropBig:"点击选择文件，或把文件拖到这里",
+dropSmall:"所有格式 · 含 zip（可多选）",
+scriptPh:"也可以直接把剧本文本粘贴到这里……\n\n第1集\n……",
+charLabel:"字数",epLabel:"识别集数",
+scanT:"本地预检（词表扫描，粗看一眼）",
+scanEmotionL:"情绪词命中 · 每千字",scanPer:"个",
+scanPsychL:"心理描写词（心里想 / 感到 / 内心…）",
+scanJumpL:"时间跳跃词（几天后 / 与此同时…）",
+scanNote:"预检只是数词，判断不了爽点够不够狠。完整诊断要靠下面生成的指令。",
+genT:"生成诊断指令",genSub:"选好诊断方式，点生成，再复制粘贴给 AI。",
+optDepthL:"诊断深度",optDepth1:"逐集精诊（推荐）",optDepth2:"快速体检（只看前3集+抽查）",
+optRewriteL:"改写力度",optRewrite1:"诊断 + 改写示例（推荐）",optRewrite2:"只诊断，不改写",optRewrite3:"诊断后直接给改后稿",
+optPlatformL:"目标平台",optPlatform1:"红果短剧",optPlatform2:"抖音短剧",optPlatform3:"通用 / 未定",
+optGenreL:"题材（选填）",optGenrePh:"如：县城逆袭 / 豪门复仇 / 甜宠",
+genBtn:"生成诊断指令",copyBtn:"复制指令",dlBtn:"下载.md",
+toast:"已复制，去粘贴给 AI 吧",
+outputPh:"生成的诊断指令会出现在这里……",
+d1no:"病症一",d1t:"剧情简介病",
+d1sym:"<b>症状：</b>概括叙述代替场景；「她心里想」「他感到」；「几天后」一笔带过。编辑看完脑子里没有画面。",
+d1check:"<b>检查：</b>逐段标「可拍 / 不可拍」，算不可拍占比。",
+d1fix:"<b>治法：</b>概括句 → 具体场景（地点 + 动作 + 一句台词）；心理 → 外化动作；跳跃 → 用事件衔接。",
+d2no:"病症二",d2t:"情绪词堆砌病",
+d2sym:"<b>症状：</b>崩溃、心如刀割、泪如雨下、怒火中烧——用情绪标签代替表演，演员没法演。",
+d2check:"<b>检查：</b>情绪词逐处定位，算每千字密度。",
+d2fix:"<b>治法：</b>每个情绪词换成一个动作 + 一句台词 + 一个环境细节。手抖、摔杯、沉默三秒。",
+d3no:"病症三",d3t:"爽点不够狠病",
+d3sym:"<b>症状：</b>反击温和、讲道理收尾；对方没慌、没损失；局面没反过来，主角赢得太轻松。",
+d3check:"<b>检查：</b>每集爽点定位；对方代价（丢脸 / 丢钱 / 丢人 / 丢势）；围观者反应。",
+d3fix:"<b>治法：</b>加代价、加围观、加对方失态；反击句改短改狠；结尾留更大的钩子。",
+exT:"改写长什么样",exSub:"三处典型对照。诊断指令会要求 AI 按这个标准逐处改。",
+ex1h:"情绪词堆砌 → 动作 + 台词",
+ex1bad:"她听到这个消息，瞬间崩溃，心如刀割，泪如雨下，整个人陷入了深深的绝望之中。",
+ex1good:"她手里的碗掉在地上，碎了。她没去捡，盯着他：「你再说一遍。」眼泪掉下来，她抬手抹掉，又掉下来。",
+ex2h:"剧情简介 → 能拍的戏",
+ex2bad:"几天后，张三经过一番努力，终于说服了村里人，大家对他的态度慢慢发生了转变。",
+ex2good:"村口小卖部。张三把一摞欠条拍在柜台上：「谁家去年赊的账，今天我全免了。」围着的人一下没了声。老李头第一个站起来：「三儿，叔跟你干。」",
+ex3h:"爽点不够狠 → 加代价、加围观",
+ex3bad:"面对经理的刁难，她据理力争，经理被说得哑口无言，只好让她通过了方案。",
+ex3good:"她把录音笔放到会议桌上，按下播放——经理昨晚索贿的话响彻会议室。满屋子人齐刷刷看向经理。经理脸白了，伸手去抢，她先一步收回：「王总，这份，我发您邮箱了。」",
+before:"改前",after:"改后",
+footer:"剧本医生 · 诊断提高过稿概率，不保证过稿<br>文件在本地浏览器解析，不上传任何服务器",
+hintEmpty:"放入剧本后，这里会先做一次本地预检",
+hintShort:"内容太短，再多放一点",
+hintNeed:"先放入剧本（至少 50 字），再生成指令",
+hitsTop:"命中最多的情绪词：",hitsNone:"没扫到常见情绪词，好兆头。",
+parsing:"解析中…",loaded:"已读入 ",charsUnit:" 字",failed:"失败：",
+errNoText:"没读出文字",errBinary:"读不出文字（可能是图片/音视频/旧版二进制格式），请转成 txt/docx/pdf 再传",
+errZipEmpty:"zip 里没有可读的文字文件",errZipBad:"不是有效的 zip",
+errDocxBad:"不是有效的 docx",errDocxEmpty:"docx 里没有正文",errDocxBroken:"docx 结构损坏",
+errNoDecompress:"浏览器不支持解压此文件，请转成 txt 再传",
+errPdfLib:"PDF 解析库没加载上，检查网络或转成 txt",
+remove:"移除 ",
+dlName:"剧本医生-诊断指令.md"
+},
+en:{
+title:"Script Doctor · AI Short-Drama Diagnosis",
+desc:"Diagnoses the three problems that get AI-written short-drama scripts rejected: synopsis-style writing with no picture, stacked emotion words, and payoffs that don't hit hard enough. Upload a script, generate a diagnosis prompt.",
+tag:"AI Short-Drama Script Diagnosis",
+h1:"Script Doctor<span class=\"pen\">.</span><br>Fix it before you submit it.",
+heroP:"Editors reject AI-written scripts for the same three reasons: it reads like a synopsis with no picture, emotion words are stacked instead of acted, and the payoff doesn't hit hard enough. Drop your script in, generate a diagnosis prompt, paste it into any AI, and get every problem located with rewrites.",
+warn:"Up front: a diagnosis raises your odds of acceptance, it does <b>not guarantee</b> it. Anyone promising 100% acceptance is bluffing.",
+introWhatT:"What this is",
+introWhat:"A free single-page tool for <b>short-drama writers</b>. AI-written scripts tend to have three flaws editors spot instantly. This tool packs the diagnostic standards for all three into one prompt: paste it into any AI and it will check your script episode by episode, point out the problems, and rewrite the worst spots.",
+introCheckT:"What it checks",
+introCheck1:"<b>Synopsis disease</b>: summary instead of scenes, inner monologue, time skips — nothing to picture, nothing to shoot.",
+introCheck2:"<b>Stacked emotion words</b>: \"devastated\", \"heartbroken\", \"tears streaming\" — labels instead of acting.",
+introCheck3:"<b>Weak payoff</b>: polite comebacks, the opponent loses nothing, no onlookers — the audience feels no release.",
+introHowT:"How to use it",
+introHow1:"<b>Add your script</b>: upload a file (any format, zip included) or paste the text.",
+introHow2:"<b>Generate the prompt</b>: pick diagnosis depth and rewrite level, hit generate.",
+introHow3:"<b>Paste it into an AI</b>: ChatGPT, Claude, DeepSeek, Doubao, Kimi — the report comes out there.",
+step1T:"Add your script",step1:"Upload a file or paste text. Parsed locally, never uploaded",
+step2T:"Generate the prompt",step2:"Three diagnostic standards + output format, assembled for you",
+step3T:"Paste into an AI",step3:"ChatGPT, Claude, DeepSeek, Doubao, Kimi all work",
+inputT:"Add your script",
+inputSub:"Any format works: txt / md / docx / pdf / srt / zip and more. Multiple files and drag-and-drop supported. A zip is unpacked automatically and its text files merged in. Files are parsed only in your browser.",
+dropBig:"Click to choose files, or drop them here",
+dropSmall:"All formats · zip included (multiple OK)",
+scriptPh:"Or paste your script text here…\n\nEpisode 1\n…",
+charLabel:"Characters",epLabel:"Episodes found",
+scanT:"Local pre-check (word-list scan, a quick look)",
+scanEmotionL:"Emotion-word hits · per 1,000 chars",scanPer:"",
+scanPsychL:"Inner-monologue words (心里想 / 感到 / 内心…)",
+scanJumpL:"Time-skip words (几天后 / 与此同时…)",
+scanNote:"The pre-check only counts words; it can't judge whether payoffs hit hard enough. The full diagnosis comes from the prompt below.",
+genT:"Generate the diagnosis prompt",genSub:"Pick how to diagnose, hit generate, then copy and paste into an AI.",
+optDepthL:"Diagnosis depth",optDepth1:"Episode by episode (recommended)",optDepth2:"Quick check (first 3 episodes + spot checks)",
+optRewriteL:"Rewrite level",optRewrite1:"Diagnosis + rewrite examples (recommended)",optRewrite2:"Diagnosis only, no rewrites",optRewrite3:"Diagnosis, then the full rewritten script",
+optPlatformL:"Target platform",optPlatform1:"Hongguo short drama",optPlatform2:"Douyin short drama",optPlatform3:"General / undecided",
+optGenreL:"Genre (optional)",optGenrePh:"e.g. small-town comeback / revenge / sweet romance",
+genBtn:"Generate prompt",copyBtn:"Copy prompt",dlBtn:"Download.md",
+toast:"Copied — go paste it into your AI",
+outputPh:"The generated diagnosis prompt will appear here…",
+d1no:"Disease 1",d1t:"Synopsis disease",
+d1sym:"<b>Symptoms:</b> summary narration instead of scenes; \"she thought to herself\", \"he felt\"; \"a few days later\" brushed past. The editor finishes with no picture in mind.",
+d1check:"<b>Check:</b> label every paragraph \"shootable / not shootable\" and compute the unshootable share.",
+d1fix:"<b>Cure:</b> summary → concrete scene (place + action + one line); inner state → outward action; time skip → bridged by an event.",
+d2no:"Disease 2",d2t:"Stacked emotion words",
+d2sym:"<b>Symptoms:</b> devastated, heartbroken, tears streaming, burning with rage — emotion labels instead of performance. An actor can't play a label.",
+d2check:"<b>Check:</b> locate every emotion word, compute density per 1,000 characters.",
+d2fix:"<b>Cure:</b> swap each emotion word for an action + a line + an environmental detail. Trembling hands, a smashed cup, three seconds of silence.",
+d3no:"Disease 3",d3t:"Payoff too weak",
+d3sym:"<b>Symptoms:</b> polite comeback, ends with reasoning; the opponent doesn't panic or lose anything; the tables never turn; the hero wins too easily.",
+d3check:"<b>Check:</b> locate each episode's payoff; what the opponent pays (face / money / people / power); onlooker reactions.",
+d3fix:"<b>Cure:</b> add cost, add onlookers, add the opponent losing composure; shorter, sharper comeback lines; a bigger hook at the end.",
+exT:"What a rewrite looks like",exSub:"Three typical before/afters. The prompt makes the AI rewrite to this standard, spot by spot.",
+ex1h:"Stacked emotion words → action + line",
+ex1bad:"Hearing the news, she completely broke down, heartbroken, tears streaming down, sinking into deep despair.",
+ex1good:"The bowl slipped from her hands and shattered. She didn't pick it up. She stared at him: \"Say that again.\" Tears fell; she wiped them away; they fell again.",
+ex2h:"Synopsis → a scene you can shoot",
+ex2bad:"A few days later, after much effort, Zhang San finally persuaded the villagers, and their attitude toward him slowly changed.",
+ex2good:"The village shop. Zhang San slaps a stack of IOUs on the counter: \"Whoever ran a tab last year — it's wiped. Today.\" The crowd goes quiet. Old Li stands first: \"San'er, I'm with you.\"",
+ex3h:"Weak payoff → add cost, add onlookers",
+ex3bad:"Faced with her manager's obstruction, she argued her case reasonably; speechless, he had no choice but to approve her proposal.",
+ex3good:"She sets a voice recorder on the conference table and presses play — the manager's bribe solicitation from last night fills the room. Every head turns to him. His face drains; he lunges for it, but she's already pulled it back: \"Mr. Wang, I've emailed you a copy.\"",
+before:"Before",after:"After",
+footer:"Script Doctor · Raises your odds, never guarantees acceptance<br>Files are parsed in your browser, never uploaded",
+hintEmpty:"Add a script and a local pre-check runs here first",
+hintShort:"Too short — add a bit more",
+hintNeed:"Add a script first (at least 50 characters), then generate",
+hitsTop:"Most-hit emotion words: ",hitsNone:"No common emotion words found. Good sign.",
+parsing:"Parsing…",loaded:"Loaded ",charsUnit:" chars",failed:"Failed: ",
+errNoText:"No text could be read",errBinary:"No readable text (image/audio/video or old binary format?) — convert to txt/docx/pdf and retry",
+errZipEmpty:"No readable text files inside the zip",errZipBad:"Not a valid zip",
+errDocxBad:"Not a valid docx",errDocxEmpty:"No body text in this docx",errDocxBroken:"Docx structure is damaged",
+errNoDecompress:"This browser can't decompress the file — convert to txt and retry",
+errPdfLib:"PDF parser didn't load — check your network or convert to txt",
+remove:"Remove ",
+dlName:"script-doctor-diagnosis-prompt.md"
+}
+};
+function t(key){return I18N[lang][key]||I18N.zh[key]||key}
+
+function applyLang(next){
+lang=next;
+document.documentElement.lang=lang==="en"?"en":"zh-CN";
+document.title=t("title");
+var meta=document.querySelector('meta[name="description"]');
+if(meta)meta.setAttribute("content",t("desc"));
+$("langZh").classList.toggle("on",lang==="zh");
+$("langEn").classList.toggle("on",lang==="en");
+Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"),function(el){
+el.textContent=t(el.getAttribute("data-i18n"));
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-html]"),function(el){
+el.innerHTML=t(el.getAttribute("data-i18n-html"));
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-ph]"),function(el){
+el.setAttribute("placeholder",t(el.getAttribute("data-i18n-ph")));
+});
+$("drop").setAttribute("aria-label",lang==="en"?"Upload script files":"上传剧本文件");
+refreshMeta();
+}
+$("langZh").addEventListener("click",function(){applyLang("zh")});
+$("langEn").addEventListener("click",function(){applyLang("en")});
+
 /* ---------- 本地预检词表 ---------- */
 var EMOTION=["崩溃","心如刀割","泪如雨下","怒火中烧","五味杂陈","悲痛欲绝","心碎","绝望","愤怒","悲伤","震惊","难以置信","痛不欲生","撕心裂肺","泣不成声","潸然泪下","怒不可遏","心乱如麻","百感交集","黯然神伤","肝肠寸断","痛彻心扉","悲愤交加","欣喜若狂","心潮澎湃","热泪盈眶","咬牙切齿","怒目圆睁","魂飞魄散","心惊胆战","惶恐不安","焦虑万分","痛苦不堪","伤心欲绝","泪流满面","嚎啕大哭","悲痛","凄凉","绝望透顶"];
 var PSYCH=["心里想","心想","感到","内心","心里","暗想","意识到","他想","她想","心中","心底","脑海里","思绪","回想起","不禁想"];
-var JUMP=["几天后","与此同时","就这样","经过一番","多年以后","转眼","不久之后","第二天","数日后","时光飞逝","日复一日","终于有一天","从那以后","与此同时"];
+var JUMP=["几天后","与此同时","就这样","经过一番","多年以后","转眼","不久之后","第二天","数日后","时光飞逝","日复一日","终于有一天","从那以后"];
 
 function countHits(text,words){
 var total=0,detail=[];
@@ -313,29 +542,29 @@ return {total:total,detail:detail};
 }
 
 function refreshMeta(){
-var t=scriptEl.value;
-var chars=t.replace(/\s/g,"").length;
+var txt=scriptEl.value;
+var chars=txt.replace(/\s/g,"").length;
 $("charCount").textContent=chars.toLocaleString();
-var eps=t.match(/第\s*[0-9一二三四五六七八九十百]+\s*集/g);
+var eps=txt.match(/第\s*[0-9一二三四五六七八九十百]+\s*集/g);
 $("epCount").textContent=eps?eps.length:0;
 if(chars<50){
 $("scan").classList.remove("show");
-$("scriptHint").textContent=chars===0?"放入剧本后，这里会先做一次本地预检":"内容太短，再多放一点";
+$("scriptHint").textContent=chars===0?t("hintEmpty"):t("hintShort");
 return;
 }
 $("scriptHint").textContent="";
-var e=countHits(t,EMOTION),p=countHits(t,PSYCH),j=countHits(t,JUMP);
+var e=countHits(txt,EMOTION),p=countHits(txt,PSYCH),j=countHits(txt,JUMP);
 $("scanEmotion").textContent=e.total;
 $("scanDensity").textContent=(e.total/Math.max(chars,1)*1000).toFixed(1);
 $("scanPsych").textContent=p.total;
 $("scanJump").textContent=j.total;
-var top=e.detail.slice(0,8).map(function(d){return d.w+"×"+d.c}).join("、");
-$("scanHits").innerHTML=top?("命中最多的情绪词：<b>"+top+"</b>"):"没扫到常见情绪词，好兆头。";
+var top=e.detail.slice(0,8).map(function(d){return d.w+"×"+d.c}).join(lang==="en"?" · ":"、");
+$("scanHits").innerHTML=top?(t("hitsTop")+"<b>"+top+"</b>"):t("hitsNone");
 $("scan").classList.add("show");
 }
 scriptEl.addEventListener("input",refreshMeta);
 
-/* ---------- 文件解析 ---------- */
+/* ---------- 文件解析（所有格式，含 zip） ---------- */
 var drop=$("drop"),fileInput=$("fileInput"),fileList=$("fileList");
 drop.addEventListener("click",function(){fileInput.click()});
 drop.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();fileInput.click()}});
@@ -351,35 +580,53 @@ function addFile(file){
 fileList.classList.add("show");
 var item=document.createElement("div");item.className="fileitem";
 var name=document.createElement("span");name.className="name";name.textContent=file.name;
-var st=document.createElement("span");st.className="st wait";st.textContent="解析中…";
-var del=document.createElement("button");del.type="button";del.textContent="✕";del.setAttribute("aria-label","移除 "+file.name);
+var st=document.createElement("span");st.className="st wait";st.textContent=t("parsing");
+var del=document.createElement("button");del.type="button";del.textContent="✕";del.setAttribute("aria-label",t("remove")+file.name);
 del.addEventListener("click",function(){item.remove();if(!fileList.children.length)fileList.classList.remove("show")});
 item.appendChild(name);item.appendChild(st);item.appendChild(del);
 fileList.appendChild(item);
-parseFile(file).then(function(text){
+file.arrayBuffer().then(function(buf){
+return parseBuffer(file.name,buf,0);
+}).then(function(text){
 text=(text||"").trim();
-if(!text)throw new Error("没读出文字");
-var block="\n"+text;
-scriptEl.value=scriptEl.value.trim()?scriptEl.value.replace(/\s+$/,"")+"\n\n"+block:block;
+if(!text)throw new Error(t("errNoText"));
+scriptEl.value=scriptEl.value.trim()?scriptEl.value.replace(/\s+$/,"")+"\n\n"+text:text;
 refreshMeta();
-st.className="st ok";st.textContent="已读入 "+text.replace(/\s/g,"").length.toLocaleString()+" 字";
+st.className="st ok";st.textContent=t("loaded")+text.replace(/\s/g,"").length.toLocaleString()+t("charsUnit");
 }).catch(function(err){
-st.className="st err";st.textContent="失败："+(err&&err.message?err.message:"无法解析");
+st.className="st err";st.textContent=t("failed")+(err&&err.message?err.message:t("errNoText"));
 });
 }
 
-function parseFile(file){
-var ext=(file.name.split(".").pop()||"").toLowerCase();
-if(ext==="docx")return file.arrayBuffer().then(parseDocx);
-if(ext==="pdf")return file.arrayBuffer().then(parsePdf);
-if(ext==="txt"||ext==="md"||ext==="markdown"||ext==="srt"||file.type.indexOf("text")===0){
-return file.arrayBuffer().then(function(buf){
-var text=decodeText(buf);
-if(ext==="srt")text=stripSrt(text);
-return text;
-});
+function extOf(name){
+var parts=name.toLowerCase().split(".");
+return parts.length>1?parts.pop():"";
 }
-return Promise.reject(new Error("不支持这个格式"));
+
+/* 按扩展名分发；未知格式也尝试按文本读，读不出文字才报错 */
+function parseBuffer(name,buf,depth){
+var ext=extOf(name);
+if(ext==="zip"||ext==="epub"||ext==="odt")return parseZip(buf,depth);
+if(ext==="docx")return parseDocx(buf);
+if(ext==="pdf")return parsePdf(buf);
+if(ext==="xlsx"||ext==="pptx")return parseOfficeXml(buf);
+var text=decodeText(buf);
+if(ext==="srt"||ext==="vtt")text=stripSrt(text);
+else if(ext==="html"||ext==="htm"||ext==="xhtml")text=stripHtml(text);
+else if(ext==="rtf")text=stripRtf(text);
+if(looksBinary(text))return Promise.reject(new Error(t("errBinary")));
+return Promise.resolve(text);
+}
+
+function looksBinary(text){
+if(!text)return true;
+var sample=text.slice(0,4000);
+var bad=0;
+for(var i=0;i<sample.length;i++){
+var c=sample.charCodeAt(i);
+if(c===0||c===0xFFFD||(c<32&&c!==9&&c!==10&&c!==13))bad++;
+}
+return bad>Math.max(8,sample.length*0.02);
 }
 
 function decodeText(buf){
@@ -392,24 +639,37 @@ return utf8;
 }
 function stripSrt(text){
 return text.split(/\r?\n/).filter(function(line){
-return!/^\d+$/.test(line.trim())&&line.indexOf("-->")<0;
+var s=line.trim();
+return s!=="WEBVTT"&&!/^\d+$/.test(s)&&line.indexOf("-->")<0;
 }).join("\n");
 }
+function stripHtml(html){
+var doc=new DOMParser().parseFromString(html,"text/html");
+return doc.body?doc.body.textContent:"";
+}
+function stripRtf(rtf){
+return rtf
+.replace(/\\u(-?\d+)\??/g,function(m,n){var code=parseInt(n,10);return String.fromCharCode(code<0?code+65536:code)})
+.replace(/\\par[d]?\b/g,"\n")
+.replace(/\{\\\*[^}]*\}/g,"")
+.replace(/\\[a-zA-Z]+-?\d*?/g,"")
+.replace(/[{}]/g,"");
+}
 
-/* docx：本地解 zip 取 word/document.xml */
-function parseDocx(buf){
+/* ---------- zip 通用解包 ---------- */
+function readZipEntries(buf){
 var view=new DataView(buf),bytes=new Uint8Array(buf);
 var eocd=-1;
 for(var i=bytes.length-22;i>=0;i--){
 if(view.getUint32(i,true)===0x06054b50){eocd=i;break}
 }
-if(eocd<0)return Promise.reject(new Error("不是有效的 docx"));
+if(eocd<0)return null;
 var count=view.getUint16(eocd+10,true);
-var cdOff=view.getUint32(eocd+16,true);
-var entry=null,pos=cdOff;
+var pos=view.getUint32(eocd+16,true);
 var dec=new TextDecoder("utf-8");
+var entries=[];
 for(var n=0;n<count;n++){
-if(view.getUint32(pos,true)!==0x02014b50)break;
+if(pos+46>bytes.length||view.getUint32(pos,true)!==0x02014b50)break;
 var method=view.getUint16(pos+10,true);
 var compSize=view.getUint32(pos+20,true);
 var nameLen=view.getUint16(pos+28,true);
@@ -417,25 +677,69 @@ var extraLen=view.getUint16(pos+30,true);
 var commentLen=view.getUint16(pos+32,true);
 var localOff=view.getUint32(pos+42,true);
 var fname=dec.decode(bytes.subarray(pos+46,pos+46+nameLen));
-if(fname==="word/document.xml"){entry={method:method,compSize:compSize,localOff:localOff};break}
+entries.push({name:fname,method:method,compSize:compSize,localOff:localOff});
 pos+=46+nameLen+extraLen+commentLen;
 }
-if(!entry)return Promise.reject(new Error("docx 里没有正文"));
+return entries;
+}
+
+function inflateEntry(buf,entry){
+var view=new DataView(buf),bytes=new Uint8Array(buf);
 var lo=entry.localOff;
-if(view.getUint32(lo,true)!==0x04034b50)return Promise.reject(new Error("docx 结构损坏"));
+if(lo+30>bytes.length||view.getUint32(lo,true)!==0x04034b50){
+return Promise.reject(new Error(t("errZipBad")));
+}
 var lNameLen=view.getUint16(lo+26,true),lExtraLen=view.getUint16(lo+28,true);
 var dataStart=lo+30+lNameLen+lExtraLen;
 var comp=bytes.subarray(dataStart,dataStart+entry.compSize);
-var xmlPromise;
 if(entry.method===0){
-xmlPromise=Promise.resolve(dec.decode(comp));
-}else if(entry.method===8&&typeof DecompressionStream!=="undefined"){
-var stream=new Blob([comp]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
-xmlPromise=new Response(stream).text();
-}else{
-return Promise.reject(new Error("浏览器不支持解压此 docx，请转成 txt 再传"));
+return Promise.resolve(comp.slice().buffer);
 }
-return xmlPromise.then(function(xml){
+if(entry.method===8&&typeof DecompressionStream!=="undefined"){
+var stream=new Blob([comp]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+return new Response(stream).arrayBuffer();
+}
+return Promise.reject(new Error(t("errNoDecompress")));
+}
+
+var SKIP_EXT={png:1,jpg:1,jpeg:1,gif:1,webp:1,bmp:1,ico:1,svg:1,mp3:1,mp4:1,wav:1,mov:1,avi:1,mkv:1,ttf:1,otf:1,woff:1,woff2:1,exe:1,dll:1,bin:1,dat:1};
+
+function parseZip(buf,depth){
+if(depth>2)return Promise.reject(new Error(t("errZipEmpty")));
+var entries=readZipEntries(buf);
+if(!entries)return Promise.reject(new Error(t("errZipBad")));
+var files=entries.filter(function(en){
+var base=en.name.split("/").pop();
+return base&&base.charAt(0)!=="."&&en.name.indexOf("__MACOSX")<0&&!SKIP_EXT[extOf(en.name)];
+});
+files.sort(function(a,b){return a.name<b.name?-1:1});
+var parts=[];
+var chain=Promise.resolve();
+files.forEach(function(en){
+chain=chain.then(function(){
+return inflateEntry(buf,en).then(function(inner){
+return parseBuffer(en.name,inner,depth+1);
+}).then(function(text){
+text=(text||"").trim();
+if(text)parts.push("\n"+text);
+}).catch(function(){/* 单个文件读不出就跳过，不拖垮整包 */});
+});
+});
+return chain.then(function(){
+if(!parts.length)throw new Error(t("errZipEmpty"));
+return parts.join("\n\n");
+});
+}
+
+/* docx：解 zip 取 word/document.xml */
+function parseDocx(buf){
+var entries=readZipEntries(buf);
+if(!entries)return Promise.reject(new Error(t("errDocxBad")));
+var entry=null;
+entries.forEach(function(en){if(en.name==="word/document.xml")entry=en});
+if(!entry)return Promise.reject(new Error(t("errDocxEmpty")));
+return inflateEntry(buf,entry).then(function(xmlBuf){
+var xml=new TextDecoder("utf-8").decode(xmlBuf);
 var doc=new DOMParser().parseFromString(xml,"text/xml");
 var paras=doc.getElementsByTagName("w:p"),lines=[];
 for(var k=0;k<paras.length;k++){
@@ -447,10 +751,36 @@ return lines.join("\n");
 });
 }
 
+/* xlsx / pptx：抽共享字符串与幻灯片文字 */
+function parseOfficeXml(buf){
+var entries=readZipEntries(buf);
+if(!entries)return Promise.reject(new Error(t("errBinary")));
+var targets=entries.filter(function(en){
+return en.name==="xl/sharedStrings.xml"||/^ppt\/slides\/slide\d+\.xml$/.test(en.name);
+});
+if(!targets.length)return Promise.reject(new Error(t("errNoText")));
+var parts=[],chain=Promise.resolve();
+targets.forEach(function(en){
+chain=chain.then(function(){
+return inflateEntry(buf,en).then(function(xmlBuf){
+var xml=new TextDecoder("utf-8").decode(xmlBuf);
+var doc=new DOMParser().parseFromString(xml,"text/xml");
+var ts=doc.getElementsByTagName("t"),lines=[];
+for(var i=0;i<ts.length;i++)lines.push(ts[i].textContent);
+if(lines.length)parts.push(lines.join("\n"));
+}).catch(function(){});
+});
+});
+return chain.then(function(){
+if(!parts.length)throw new Error(t("errNoText"));
+return parts.join("\n\n");
+});
+}
+
 /* pdf：pdf.js（CDN） */
 function parsePdf(buf){
 if(typeof pdfjsLib==="undefined"){
-return Promise.reject(new Error("PDF 解析库没加载上，检查网络或转成 txt"));
+return Promise.reject(new Error(t("errPdfLib")));
 }
 pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 return pdfjsLib.getDocument({data:buf}).promise.then(function(pdf){
@@ -483,14 +813,19 @@ var platform=$("optPlatform").value,genre=$("optGenre").value.trim();
 var chars=script.replace(/\s/g,"").length;
 var e=countHits(script,EMOTION),p=countHits(script,PSYCH),j=countHits(script,JUMP);
 var density=(e.total/Math.max(chars,1)*1000).toFixed(1);
-var topHits=e.detail.slice(0,10).map(function(d){return d.w+"×"+d.c}).join("、")||"无";
+var topHits=e.detail.slice(0,10).map(function(d){return d.w+"×"+d.c}).join(lang==="en"?" · ":"、")||(lang==="en"?"none":"无");
+return lang==="en"
+?buildPromptEn(script,depth,rewrite,platform,genre,chars,e,p,j,density,topHits)
+:buildPromptZh(script,depth,rewrite,platform,genre,chars,e,p,j,density,topHits);
+}
 
+function buildPromptZh(script,depth,rewrite,platform,genre,chars,e,p,j,density,topHits){
 var lines=[];
 lines.push("你是一名短剧剧本医生，专治 AI 稿。编辑拒 AI 稿主要是三个问题，请你逐处诊断下面这部剧本，不要泛泛而谈，不要只说好话。");
 lines.push("");
 lines.push("目标平台："+platform+(genre?"；题材："+genre:"")+"；约 "+chars.toLocaleString()+" 字。");
 lines.push("情绪词命中 "+e.total+" 次（每千字 "+density+" 个，最高频："+topHits+"）；心理描写词 "+p.total+" 次；时间跳跃词 "+j.total+" 次。");
-lines.push(""+(depth==="快速体检"?"快速体检：重点看前 3 集，其余集数抽查，但三病严重度要给全剧判断。":"逐集精诊：每一集都要过一遍，问题逐处定位到集。"));
+lines.push(depth==="快速体检"?"快速体检：重点看前 3 集，其余集数抽查，但三病严重度要给全剧判断。":"逐集精诊：每一集都要过一遍，问题逐处定位到集。");
 lines.push("");
 lines.push("=== 三大诊断标准 ===");
 lines.push("");
@@ -534,11 +869,62 @@ lines.push("=== 剧本全文结束 ===");
 return lines.join("\n");
 }
 
+function buildPromptEn(script,depth,rewrite,platform,genre,chars,e,p,j,density,topHits){
+var platformEn={"红果短剧":"Hongguo short drama","抖音短剧":"Douyin short drama","通用/未定":"general / undecided"}[platform]||platform;
+var lines=[];
+lines.push("You are a script doctor for short dramas, specializing in AI-written drafts. Editors reject AI scripts mainly for three problems. Diagnose the script below spot by spot. No generic advice, no empty praise. Reply in English; quote the original script text as-is.");
+lines.push("");
+lines.push("Target platform: "+platformEn+(genre?"; genre: "+genre:"")+"; about "+chars.toLocaleString()+" characters.");
+lines.push("Emotion-word hits: "+e.total+" ("+density+" per 1,000 characters; most frequent: "+topHits+"); inner-monologue words: "+p.total+"; time-skip words: "+j.total+".");
+lines.push(depth==="快速体检"?"Quick check: focus on the first 3 episodes, spot-check the rest, but judge severity for the whole series.":"Episode by episode: go through every episode and locate each problem by episode.");
+lines.push("");
+lines.push("=== The three diagnostic standards ===");
+lines.push("");
+lines.push("[Disease 1: Synopsis disease]");
+lines.push("Symptoms: summary narration instead of scenes; inner monologue (she thought to herself, he felt, deep inside…); time skips brushed past (a few days later, meanwhile, after much effort…); no concrete place, action, or dialogue — the reader pictures nothing.");
+lines.push("Check: label every paragraph \"shootable / not shootable\" and give the unshootable share.");
+lines.push("Cure: summary → concrete scene (place + action + one line); inner state → outward action; time skip → bridged by an event, not voiceover.");
+lines.push("");
+lines.push("[Disease 2: Stacked emotion words]");
+lines.push("Symptoms: devastated, heartbroken, tears streaming, burning with rage, mixed feelings — emotion labels instead of performance. An actor can't play them; the audience feels nothing.");
+lines.push("Check: locate every emotion word; give density per 1,000 characters.");
+lines.push("Cure: swap each emotion word for an action + a line + an environmental detail (trembling hands, a smashed cup, three seconds of silence, swallowing the words).");
+lines.push("");
+lines.push("[Disease 3: Payoff too weak]");
+lines.push("Symptoms: polite comeback, ends with reasoning; the opponent doesn't panic or lose anything; the tables never turn; the hero wins too easily and the audience gets no release.");
+lines.push("Check: locate each episode's payoff; does the opponent pay a price (face / money / people / power)? Are there onlooker reactions? Is there an end hook?");
+lines.push("Cure: add cost, add onlookers, add the opponent losing composure; shorter, sharper comeback lines; a bigger hook at the end.");
+lines.push("");
+lines.push("=== Output format (follow exactly) ===");
+lines.push("");
+lines.push("1. Overall verdict: severity of each disease (mild / moderate / severe) + data (unshootable share, emotion-word density, share of episodes with a real payoff), and one sentence naming the script's biggest problem.");
+lines.push("2. Spot-by-spot list: each item gives [Episode X] + the original excerpt + problem type (Disease 1/2/3) + why it's a problem. Sorted by severity, at most 20 items, no padding.");
+if(rewrite==="诊断+改写示例"){
+lines.push("3. Rewrite comparisons: pick the 3 worst spots and give full rewritten passages (before → after). The rewrite must be directly shootable: place, action, dialogue. Write rewrites in the script's original language.");
+}else if(rewrite==="诊断后直接改稿"){
+lines.push("3. Rewritten script: after the diagnosis, output the full rewritten script in its original language. Keep the plot, relationships, and episode count; change only the expression: summary → scenes, emotion words → action and dialogue, payoffs get cost and onlookers. Mark major changes with [rewritten].");
+}else{
+lines.push("3. Fix priorities: which three fixes pay off most, in order, with reasons (diagnosis only, no rewriting).");
+}
+lines.push("4. Acceptance judgment: as a "+platformEn+" editor, is this draft most likely \"reject outright / submittable after fixes / submittable\"? Give reasons. Do not promise acceptance.");
+lines.push("");
+lines.push("=== Rules ===");
+lines.push("- Rewrites keep the original plot and relationships; change only the expression. Don't alter characters or the ending on your own.");
+lines.push("- Dialogue must sound like real speech for a mass-market audience; no literary flourishes, no parallel-prose lyricism.");
+lines.push("- Point at the actual text. No empty notes like \"the pacing could be tighter.\"");
+lines.push("- A diagnosis raises the odds; it never guarantees acceptance — never claim otherwise in your conclusion.");
+lines.push("");
+lines.push("=== Script begins ===");
+lines.push(script);
+lines.push("=== Script ends ===");
+return lines.join("\n");
+}
+
 $("genBtn").addEventListener("click",function(){
 if(scriptEl.value.trim().replace(/\s/g,"").length<50){
 outputEl.value="";
 scriptEl.focus();
-$("scriptHint").textContent="先放入剧本（至少 50 字），再生成指令";
+$("scriptHint").textContent=t("hintNeed");
 window.scrollTo({top:0,behavior:"smooth"});
 return;
 }
@@ -551,8 +937,8 @@ outputEl.scrollIntoView({behavior:"smooth",block:"center"});
 $("copyBtn").addEventListener("click",function(){
 var text=outputEl.value;
 function done(){
-var t=$("toast");t.classList.add("show");
-setTimeout(function(){t.classList.remove("show")},2600);
+var toast=$("toast");toast.classList.add("show");
+setTimeout(function(){toast.classList.remove("show")},2600);
 }
 if(navigator.clipboard&&navigator.clipboard.writeText){
 navigator.clipboard.writeText(text).then(done).catch(function(){fallback()});
@@ -569,12 +955,13 @@ $("dlBtn").addEventListener("click",function(){
 var blob=new Blob([outputEl.value],{type:"text/markdown;charset=utf-8"});
 var a=document.createElement("a");
 a.href=URL.createObjectURL(blob);
-a.download="剧本医生-诊断指令.md";
+a.download=t("dlName");
 document.body.appendChild(a);a.click();a.remove();
 setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
 });
 
-refreshMeta();
+/* 默认语言：浏览器中文用中文，其余用英文；右上角可切换 */
+applyLang((navigator.language||"zh").toLowerCase().indexOf("zh")===0?"zh":"en");
 })();
 </script>
 </body>
