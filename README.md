@@ -45,3 +45,8 @@ MIT License
 Muse 用户：把 SPACE-REBUILD.md 发给你的 Muse 即可重建同款空间。
 GPT/其他AI：把 SKILL.md 发给它，说「诊断剧本」。
 数据来源见 research.md / research-oss.md，更新日志见 CHANGELOG.md。
+
+## v4 功能 / Features
+醒目导出栏：改写后一键导出 .md / .txt / 复制全文 / 投稿包zip，iPhone 可存到「文件」。
+界面升级：Taste + UI UX Pro Max 审美规范、shadcn/Radix 组件质感、Lucide 图标、Sonner 轻提示、Emil 微交互。
+Prominent export bar (md/txt/copy/submission zip) and a UI polish pass.

@@ -67,6 +67,12 @@ main{max-width:768px;margin:0 auto;padding:0 16px 64px}
 .langswitch button{border:none;background:none;padding:6px 14px;font-size:13px;font-weight:600;color:var(--dim)}
 .langswitch button.on{background:var(--accent);color:#fff}
 .notice{margin-bottom:12px;padding:10px 12px;font-size:14px}
+.export-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:16px;padding:12px}
+.export-label{font-size:14px;font-weight:700;margin-right:2px}
+.export-bar .pill-btn{padding:10px 16px}
+.export-bar .export-main{flex:1 1 150px;font-size:15px;font-weight:700}
+.notice .export-row{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}
+.notice .export-row .pill-btn{padding:8px 16px;font-weight:700}
 .entries{margin-bottom:16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .entry{display:inline-flex;align-items:center;border-radius:999px;border:1px solid var(--border);font-size:14px}
 .entry.chip-active{border-color:transparent}
@@ -218,6 +224,194 @@ blockquote.excerpt{margin:8px 0 0;border-radius:12px;padding:8px 12px;font-size:
 .trend-list button{display:flex;width:100%;flex-wrap:wrap;align-items:center;gap:2px 12px;padding:8px 0;border:none;background:none;text-align:left;font-size:14px}
 .trend-list button.on{font-weight:700;color:var(--accent)}
 @media(prefers-reduced-motion:reduce){.ecg-path,.pulse-dot,.empty-art,.modal{animation:none}.ecg-path{stroke-dasharray:none}button{transition:none}button:not(:disabled):active{transform:none}}
+
+/* ===== 前端 UI 工作室装配层（Taste/UI UX Pro Max 规范 · shadcn/Radix 组件质感 · Lucide 图标 · Sonner toast · Motion/Emil 微交互 · Impeccable 验收） ===== */
+:root{--bg:#f5efe3;--surface:#fffdf7;--surface-2:#faf3e6;--text:#211a13;--dim:#6d5f4e;--border:#e2d5bf;--border-strong:#cdbb9c;--accent:#ad2d1f;--accent-bg:#b93427;--accent-deep:#93241a;--on-accent:#fff;--ok:#14624e;--ok-bg:#176b57;--warn:#8a5a0d;--warn-bg:#96650f;--radius:16px;--radius-btn:10px;--radius-input:12px;--shadow-card:0 1px 2px rgb(74 55 28/.05),0 12px 32px -20px rgb(74 55 28/.30);--shadow-pop:0 24px 56px -20px rgb(55 38 18/.45),0 4px 14px rgb(55 38 18/.12);--ring:0 0 0 3px color-mix(in srgb,var(--accent) 24%,transparent);--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.35,.64,1)}
+@media(prefers-color-scheme:dark){:root{--bg:#16120e;--surface:#211b15;--surface-2:#2a2119;--text:#f4ecdd;--dim:#b7a78f;--border:#3b3126;--border-strong:#554636;--accent:#f0836d;--accent-bg:#c23b2e;--accent-deep:#9e2b1f;--ok:#52c6a6;--ok-bg:#1a7a63;--warn:#e3ac52;--warn-bg:#a8741f;--shadow-card:0 1px 2px rgb(0 0 0/.35),0 14px 34px -20px rgb(0 0 0/.75);--shadow-pop:0 24px 56px -18px rgb(0 0 0/.85),0 4px 14px rgb(0 0 0/.5)}}
+body{font-size:15px}
+.app-shell{background-image:radial-gradient(720px 300px at 85% -6%,color-mix(in srgb,var(--accent) 8%,transparent),transparent 70%),radial-gradient(circle,color-mix(in srgb,var(--text) 5%,transparent) 1px,transparent 1.3px);background-size:auto,24px 24px}
+main{max-width:780px;padding:0 16px 72px}
+@media(min-width:640px){main{padding:0 20px 80px}}
+.card{border-radius:var(--radius)}
+.pad{padding:18px}.pad5{padding:22px}
+.brand-banner{margin-top:18px;padding:22px 22px 18px;border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 7%,var(--surface)),var(--surface) 50%,color-mix(in srgb,var(--ok) 6%,var(--surface)))}
+.brand-row{gap:18px}
+.doctor-mark{width:72px;height:72px;filter:drop-shadow(0 6px 10px rgb(120 40 25/.22))}
+@media(min-width:640px){.doctor-mark{width:84px;height:84px}}
+.brand-banner h1{font-size:30px;line-height:1.2;letter-spacing:.05em}
+.brand-sub{margin-top:6px;font-size:14.5px;line-height:1.7;max-width:62ch}
+.pills{margin-top:12px;gap:7px}
+.disease-pill{padding:4px 11px;font-size:12.5px;background:color-mix(in srgb,var(--surface) 80%,transparent)}
+.ecg{margin-top:14px;height:22px}
+/* 按钮体系（shadcn variants） */
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;line-height:1.3;transition:transform .16s var(--ease),box-shadow .18s var(--ease),background-color .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease),filter .18s var(--ease)}
+button:not(:disabled):active{transform:scale(.97)}
+button:disabled{opacity:.45;box-shadow:none}
+button:focus-visible,a:focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 60%,transparent);outline-offset:2px}
+.lucide{width:17px;height:17px;flex:none}
+.pill-btn{border-radius:var(--radius-btn);padding:10px 18px;min-height:44px;font-size:14px;font-weight:600;text-align:center}
+.pill-btn.big{padding:12px 20px;min-height:48px;font-size:15.5px}
+.btn-primary{background:linear-gradient(180deg,color-mix(in srgb,var(--accent-bg) 88%,#fff),var(--accent-bg) 58%,var(--accent-deep));border:1px solid color-mix(in srgb,var(--accent-deep) 75%,transparent);box-shadow:0 1px 2px rgb(74 55 28/.14),inset 0 1px 0 rgb(255 255 255/.22),0 12px 24px -16px color-mix(in srgb,var(--accent-bg) 85%,transparent)}
+.btn-ok{background:linear-gradient(180deg,color-mix(in srgb,var(--ok-bg) 88%,#fff),var(--ok-bg) 58%,color-mix(in srgb,var(--ok-bg) 80%,#000));border:1px solid color-mix(in srgb,var(--ok-bg) 78%,#000);box-shadow:0 1px 2px rgb(40 60 50/.14),inset 0 1px 0 rgb(255 255 255/.22),0 12px 24px -16px color-mix(in srgb,var(--ok-bg) 85%,transparent)}
+.btn-ghost{background:var(--surface);color:var(--text);box-shadow:0 1px 2px rgb(74 55 28/.06)}
+.ghost-border{border:1px solid var(--border)}
+.accent-outline{border:1px solid color-mix(in srgb,var(--accent) 48%,transparent);color:var(--accent);background:color-mix(in srgb,var(--accent) 5%,var(--surface))}
+@media(hover:hover){
+.btn-primary:not(:disabled):hover,.btn-ok:not(:disabled):hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn-ghost:not(:disabled):hover{background:var(--surface-2);border-color:var(--border-strong);transform:translateY(-1px)}
+.accent-outline:not(:disabled):hover{background:color-mix(in srgb,var(--accent) 10%,var(--surface));border-color:color-mix(in srgb,var(--accent) 65%,transparent)}
+button:not(:disabled):active{transform:scale(.97)}}
+.apply-btn{border-radius:var(--radius-btn);min-height:44px;padding:10px 18px}
+.dashed-btn{min-height:44px;padding:9px 16px;font-weight:600;color:var(--dim);border:1px dashed var(--border-strong);background:transparent}
+.dashed-btn .lucide{width:16px;height:16px}
+@media(hover:hover){.dashed-btn:not(:disabled):hover{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 55%,transparent);background:color-mix(in srgb,var(--accent) 4%,var(--surface))}}
+.link-btn{min-height:40px;padding:8px 4px}
+@media(hover:hover){.link-btn:hover{color:var(--accent)}}
+/* 标签页（Radix Tabs 分段控件） */
+.toprow{margin:18px 0 16px;gap:10px;justify-content:space-between}
+.tabs{display:inline-flex;flex:0 1 auto;flex-wrap:nowrap;gap:2px;padding:4px;background:color-mix(in srgb,var(--border) 45%,var(--surface));border:1px solid var(--border);border-radius:13px}
+.tab{border:none;border-radius:9px;padding:9px 18px;min-height:42px;font-size:14px;font-weight:600;color:var(--dim);background:transparent;box-shadow:none;white-space:nowrap}
+.tab .lucide{width:16px;height:16px}
+.tab.chip-idle{background:transparent;box-shadow:none}
+.tab.chip-active{background:var(--surface);color:var(--accent);box-shadow:0 1px 3px rgb(74 55 28/.16),0 6px 14px -8px rgb(74 55 28/.35)}
+@media(hover:hover){.tab:not(.chip-active):hover{color:var(--text)}}
+.langswitch{padding:3px;gap:2px;border-radius:13px;background:color-mix(in srgb,var(--border) 45%,var(--surface));overflow:visible}
+.langswitch button{border-radius:9px;min-height:38px;padding:7px 13px;color:var(--dim)}
+.langswitch button.on{background:var(--surface);color:var(--accent);box-shadow:0 1px 3px rgb(74 55 28/.16)}
+/* 剧本词条 chips */
+.entries{gap:8px;margin-bottom:14px}
+.entry{max-width:100%;padding:3px;border-radius:999px}
+.entry.chip-active{background:linear-gradient(180deg,color-mix(in srgb,var(--accent-bg) 90%,#fff),var(--accent-bg) 60%,var(--accent-deep));border-color:transparent;box-shadow:0 8px 18px -12px color-mix(in srgb,var(--accent-bg) 85%,transparent)}
+.entry.chip-idle{background:var(--surface)}
+.entry .open{min-height:38px;padding:8px 4px 8px 13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.entry .x{width:34px;height:34px;min-height:34px;flex:none}
+.entry .x .lucide{width:15px;height:15px}
+@media(hover:hover){.entry.chip-idle:hover{border-color:var(--border-strong)}}
+/* 导出栏 */
+.export-bar{padding:14px;gap:8px;background:linear-gradient(135deg,color-mix(in srgb,var(--ok) 6%,var(--surface)),var(--surface) 60%)}
+.export-bar .pill-btn{min-height:46px}
+.export-bar .export-main{font-size:15.5px}
+/* 输入框 / 下拉 / 文本域 */
+.field{background-color:color-mix(in srgb,var(--surface) 62%,var(--bg));border:1px solid var(--border);border-radius:var(--radius-input)}
+.field:focus{outline:none;background-color:var(--surface);border-color:color-mix(in srgb,var(--accent) 65%,transparent);box-shadow:var(--ring)}
+.title-input{min-height:48px;padding:11px 14px;font-size:19px;flex:1 1 180px}
+.platform{min-height:48px;padding:11px 36px 11px 12px;font-size:14.5px}
+select.field{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238a7a63' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:16px}
+textarea.content{padding:14px 16px;font-size:15px;line-height:1.75}
+textarea.mono{padding:12px 14px;line-height:1.7;background-color:var(--surface-2)}
+.meta{margin-top:10px;gap:6px 16px;font-size:12.5px;font-variant-numeric:tabular-nums}
+.sel-pill{min-height:40px;border-radius:var(--radius-btn);padding:8px 32px 8px 12px;font-size:13.5px;background-color:var(--surface)}
+button.sel-pill{padding:8px 14px}
+.sel-pill.big{min-height:44px;padding:9px 34px 9px 12px;font-size:14px}
+.check-label{min-height:40px;gap:7px;font-size:13px}
+.check-label input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent-bg);cursor:pointer}
+/* 徽章与指标 */
+.badge{border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700;letter-spacing:.02em;box-shadow:none}
+.chip{padding:3px 9px;font-weight:650}
+.metrics{border-radius:var(--radius);padding:16px;background:color-mix(in srgb,var(--bg) 45%,var(--surface))}
+.metrics-head b{font-size:15px;font-weight:700}
+.human-card{border-radius:14px;padding:16px}
+.human-num{font-size:34px;font-variant-numeric:tabular-nums}
+.metric{border-radius:14px;padding:12px 14px}
+.metric .val b{font-size:22px;font-variant-numeric:tabular-nums}
+.metric .name{font-size:12.5px}
+.hbar .row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13px}
+.hbar .w{margin-left:5px;color:var(--dim);font-weight:400;font-size:12px}
+.hbar .track{margin-top:4px;height:8px;overflow:hidden;border-radius:999px;background:color-mix(in srgb,var(--border) 55%,var(--surface))}
+.hbar .fill{height:100%;border-radius:999px;transition:width .45s var(--ease)}
+.hbar .ev{margin:3px 0 0;font-size:12.5px;color:var(--dim);line-height:1.6}
+.hbar .fix{margin:2px 0 0;font-size:12.5px;line-height:1.6}
+.cmp-dim{font-size:12.5px;margin-top:8px}
+.cmp-dim .nm{width:104px;flex-shrink:0}
+.cmp-dim .vv{width:64px;flex-shrink:0;color:var(--dim);font-variant-numeric:tabular-nums}
+.cmp-dim .track{flex:1;min-width:0;height:6px;overflow:hidden;border-radius:999px;background:color-mix(in srgb,var(--border) 55%,var(--surface))}
+.cmp-dim .fill{height:100%;border-radius:999px;transition:width .45s var(--ease)}
+.cmp-dim .dd{width:38px;flex-shrink:0;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.metric-cmp .grid{margin-top:6px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 16px;font-size:12.5px}
+@media(min-width:640px){.metric-cmp .grid{grid-template-columns:repeat(4,1fr)}}
+.bench-row .row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.bench-track{background:color-mix(in srgb,var(--border) 55%,var(--surface))}
+.bench-track .fill{height:100%;border-radius:999px;transition:width .45s var(--ease)}
+.bench-track .mark{position:absolute;top:0;height:100%;width:2px;background:var(--accent-bg)}
+.compare-side{border-radius:14px;padding:10px;scrollbar-width:thin}
+.compare-side .ln{white-space:pre-wrap;word-break:break-word;border-radius:6px;padding:2px 6px}
+.compare-side .ln.del{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.compare-side .ln.add{background:color-mix(in srgb,var(--ok) 16%,transparent)}
+.reader-lines{scrollbar-width:thin}
+.reader-lines li{padding:6px 10px;border-radius:10px;transition:background-color .2s var(--ease)}
+/* 报告与清单 */
+.headline{border-radius:12px;padding:14px 16px}
+.rsection{border-radius:14px;padding:14px 16px}
+.finding{padding:18px}
+.finding.top{border-color:color-mix(in srgb,var(--accent) 50%,transparent);box-shadow:var(--shadow-card),0 0 0 1px color-mix(in srgb,var(--accent) 35%,transparent)}
+blockquote.excerpt{border-radius:12px;padding:12px 14px;background:var(--surface-2)}
+.rewrite{border-radius:12px;padding:12px 14px}
+.hist button{min-height:40px;padding:8px 14px;font-size:12.5px}
+.hist button.on{background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
+.versions li{padding:10px 0;min-height:52px}
+.versions .restore{min-height:40px;border-radius:var(--radius-btn);padding:8px 14px}
+.trend-list button{min-height:48px;padding:10px 6px;border-radius:10px}
+@media(hover:hover){.trend-list button:hover{background:var(--surface-2)}}
+.empty{padding:48px 24px}
+.empty h2{font-size:20px}
+.sources h2{font-size:17px}
+.oss li{padding:12px 0}
+.oss a{text-decoration:none}
+@media(hover:hover){.oss a:hover{text-decoration:underline;text-underline-offset:3px}}
+.ui-stack{display:grid;gap:10px;margin-top:12px}
+@media(min-width:640px){.ui-stack{grid-template-columns:1fr 1fr}}
+.ui-item{border:1px solid var(--border);border-radius:14px;padding:13px 15px;background:var(--surface-2)}
+.ui-item b{display:flex;align-items:center;gap:8px;font-size:14px}
+.ui-item b .lucide{color:var(--accent);width:18px;height:18px}
+.ui-item p{margin:5px 0 0;font-size:13px;line-height:1.65;color:var(--dim)}
+/* 弹窗（Radix Dialog 质感） */
+.modal-wrap{background:rgb(32 22 13/.48);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.modal{border-radius:18px;padding:22px;animation:modal-in .26s var(--spring)}
+@keyframes modal-in{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.modal .row button{border-radius:var(--radius-btn);min-height:46px;padding:11px 16px;font-weight:600}
+/* Sonner 风格 toast */
+.toast{position:fixed;left:50%;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 16px);transform:translateX(-50%);z-index:70;width:min(560px,calc(100vw - 24px));display:flex;gap:11px;align-items:flex-start;padding:14px 46px 14px 14px;background:var(--surface);border:1px solid color-mix(in srgb,var(--ok) 34%,var(--border));border-radius:16px;box-shadow:var(--shadow-pop);animation:toast-in .38s var(--spring)}
+.toast-warn{border-color:color-mix(in srgb,var(--warn) 45%,var(--border))}
+@keyframes toast-in{from{opacity:0;transform:translate(-50%,16px) scale(.97)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+.toast.leaving{opacity:0;transform:translate(-50%,10px) scale(.98);transition:opacity .18s var(--ease),transform .18s var(--ease)}
+.toast-icon{flex:none;width:34px;height:34px;border-radius:999px;display:grid;place-items:center;background:color-mix(in srgb,var(--ok) 13%,var(--surface));color:var(--ok)}
+.toast-warn .toast-icon{background:color-mix(in srgb,var(--warn) 15%,var(--surface));color:var(--warn)}
+.toast-icon .lucide{width:19px;height:19px}
+.toast-body{flex:1;min-width:0}
+.toast-msg{margin:0;font-size:14.5px;line-height:1.6;font-weight:550;overflow-wrap:anywhere}
+.toast .export-row{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}
+.toast .export-row .pill-btn{min-height:42px;padding:9px 14px}
+.toast-close{position:absolute;top:8px;right:8px;width:36px;height:36px;min-height:36px;border:none;background:transparent;color:var(--dim);border-radius:10px;padding:0}
+.toast-close .lucide{width:16px;height:16px}
+@media(hover:hover){.toast-close:hover{background:var(--surface-2);color:var(--text)}}
+@media(max-width:639px){
+main{padding:0 14px 64px}
+.brand-banner{padding:18px 18px 14px}
+.brand-row{gap:13px}
+.doctor-mark{width:60px;height:60px}
+.brand-banner h1{font-size:26px}
+.brand-sub{font-size:13.5px}
+.pad{padding:16px}
+.tab{padding:9px 13px;font-size:13.5px}
+.langswitch button{padding:7px 10px;font-size:12.5px}
+.export-bar .export-main{flex:1 1 100%}
+.actions .pill-btn{flex:1 1 auto}
+.actions .pill-btn.big{flex:1 1 100%}
+.cmp-dim .nm{width:80px}
+.cmp-dim .vv{width:56px}
+.cmp-dim{font-size:11.5px}
+.toast{width:calc(100vw - 20px);bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 12px)}
+}
+@media(prefers-reduced-motion:reduce){.toast,.modal{animation:none}.toast.leaving{transition:none}button{transition:none}.hbar .fill,.cmp-dim .fill,.bench-track .fill{transition:none}}
+@media print{.toast{display:none}}
+/* 顶栏响应式：英文标签较长时语言切换整组换行，不溢出 */
+.toprow{flex-wrap:wrap}
+.tabs{flex:1 1 auto;max-width:100%}
+.tab{flex:1 1 auto;min-width:0}
+.langswitch{flex:none;margin-left:auto}
+.langswitch button{white-space:nowrap}
+.ask .row .pill-btn{padding-left:13px;padding-right:13px}
+.ask .row .pill-btn.big{font-size:15px}
 </style>
 </head>
 <body>
@@ -247,7 +441,7 @@ mBracket:"括号情绪标签",mBracketU:"处",mBracketT:"0 处（改小动作）
 mLong:"台词单句超15字",pass:"达标",fail:"不达标",threshold:"阈值",
 psych:"心理描写词",times:"次",jump:"时间跳跃词",topEmo:"最高频情绪词",bracketTop:"括号标签",
 caliber:"估算口径：台词按「角色：台词」行与引号内文字计；具体指代按数字+单位与具体地点词计；括号情绪标签指（愤怒地）类表演套话；不可拍占比=含心理/时间跳跃/概括/情绪词且无台词标记的行占比。未识别到集数时按 1 集估。诊断报告逐项复核。",
-startDiag:"开始诊断",save:"保存",upload:"上传文件",copyAll:"复制全文",dlMd:"下载 .md",dlMerged:"下载合并版 .md",dlZip:"下载项目包 .zip",
+startDiag:"开始诊断",save:"保存",upload:"上传文件",copyAll:"复制全文",dlMd:"下载 .md",dlMerged:"下载合并版 .md",dlZip:"下载项目包 .zip",exportFile:"导出文件",exportMd:"导出文件 .md",exportTxt:"导出 .txt",dlTxt:"下载 .txt",exportEmpty:"正文是空的，先粘贴或上传剧本再导出",dlTxtOk:"已导出 .txt 文件",
 need50:"正文至少 50 字才能诊断",
 revNote1:"修改版两种交付：合并版 .md 是单文件全文；项目包 .zip 解压为「",revNote2:"_AI剧本」文件夹，内含 00_项目设定 / 01_项目立项卡 / 02_人物小传与角色卡 / 03_分集大纲 / 04_剧本_修改版（逐集分文件）/ 05_完整合并版 / 06_诊断报告。",
 revNoteParts:"四部分为改稿生成时同步产出的内容。",revNoteDerive:"这版生成时还没单独产出四部分，打包时会自动从正文拆分补齐（简介→立项卡、人物→小传、逐集标题→大纲）。",
@@ -277,7 +471,7 @@ instrCopied:"诊断指令已复制，去粘贴给 AI 吧",revInstrCopied:"改写
 reportShown:"报告已显示在下面",revMade:"完整修改版已生成，已存为新词条「",revMade2:"」，原稿保留没动",
 deleted:"剧本已删除",appliedOk:"改写已应用到原文，存了新版本",appliedFail:"原文里找不到这段摘录（可能已改过），手动替换试试",
 restored:"已回退到该版本",loaded1:"已读入《",loaded2:"》，",loaded3:" 字",loadedReplace:" 字，检查后点「保存」",
-dlMergedOk:"已下载完整合并版 .md（单文件）",dlZipOk1:"已下载项目包 ",dlZipOk2:"：00项目设定 / 01立项卡 / 02人物小传 / 03分集大纲 / 04逐集",dlZipOk3:" / 05完整合并版 / 06诊断报告",episodesUnit:"集",
+dlMergedOk:"已导出 .md 文件（单文件全文）",dlZipOk1:"已导出项目包 ",dlZipOk2:"：00项目设定 / 01立项卡 / 02人物小传 / 03分集大纲 / 04逐集",dlZipOk3:" / 05完整合并版 / 06诊断报告",episodesUnit:"集",
 packFail:"打包失败：",packFail2:"，可先下载合并版 .md",
 needReport:"先把 AI 报告粘贴进来",needRev:"先把改写全文粘贴进来（至少 200 字）",
 localNote:"剧本、报告和版本都存在这台设备的浏览器里，换设备/清缓存会不见，重要的稿子记得下载 .md 或项目包 .zip 备份。",
@@ -286,7 +480,7 @@ sourcesIntro:"剧本医生的每条判断都有出处：平台口径决定过稿
 ossT:"开源专业工具清单（10 个，2026-12-20 核查）",
 ossSub:"MIT / Apache-2.0 / CC-BY 借鉴方法并保留出处；无许可证的只借通用编剧方法（钩子、节拍、潜台词等行业常识），不抄代码与原文表述。",
 ossExtra:"另登记未整合：awesome-short-drama-skills（CC0 导航清单）、screen-creative-skills（MIT，影视策划向）、Seedance2-Storyboard-Generator（无许可证，分镜向，只登记不抄）。",
-sampleBtn:"载入示例烂稿",sampleLoaded:"示例烂稿已载入，点「开始诊断」试一遍完整流程",submissionZip:"投稿包 .zip",submissionOk1:"已下载投稿包 ",submissionOk2:"：00投稿说明 / 01剧情简介 / 02人物小传 / 03前三集 / 04分集大纲",submissionFail:"投稿包打包失败：",compareToggle:"改前改后并排对比",compareClose:"收起并排对比",secondDiag:"正式二次诊断修改版",secondDiagOk:"已为修改版生成正式二次诊断指令，复制给 AI，报告粘贴回来即得真人感正式分+逐维证据",manualEdit:"手动编辑",beforeDiagSave:"诊断前保存",applyNote:"应用改写",restoreNote:"回退版本",createdNote:"新建"},
+sampleBtn:"载入示例烂稿",sampleLoaded:"示例烂稿已载入，点「开始诊断」试一遍完整流程",submissionZip:"投稿包 .zip",submissionOk1:"已导出投稿包 ",submissionOk2:"：00投稿说明 / 01剧情简介 / 02人物小传 / 03前三集 / 04分集大纲",submissionFail:"投稿包打包失败：",compareToggle:"改前改后并排对比",compareClose:"收起并排对比",secondDiag:"正式二次诊断修改版",secondDiagOk:"已为修改版生成正式二次诊断指令，复制给 AI，报告粘贴回来即得真人感正式分+逐维证据",manualEdit:"手动编辑",beforeDiagSave:"诊断前保存",applyNote:"应用改写",restoreNote:"回退版本",createdNote:"新建"},
 en:{brandSub:"Built from open-source professional screenwriting tools: five-gate check · seven-dimension dialogue · six-dimension human-feel score · 12-beat tension · PCE payoffs. Paste or upload a script, copy the diagnosis prompt into any AI, paste the report back, and get an automatic retest after rewriting.",
 d1:"Disease 1 · No picture",d2:"Disease 2 · Stacked emotion words",d3:"Disease 3 · Weak payoff",work:"Diagnosis bench",sources:"Data sources",
 untitled:"Untitled script",newScript:"＋ New script",uploadNew:"Upload as new",diagnosing:" · Diagnosing",
@@ -301,7 +495,7 @@ mBracket:"Bracket emotion tags",mBracketU:"hits",mBracketT:"0 (use small actions
 mLong:"Dialogue sentences >15 chars",pass:"Pass",fail:"Fail",threshold:"Threshold",
 psych:"Inner-monologue words",times:"hits",jump:"Time-skip words",topEmo:"Top emotion words",bracketTop:"Bracket tags",
 caliber:"How it's estimated: dialogue = “Character: line” rows plus quoted text; specific references = number+unit and concrete place words; bracket tags = stage-direction clichés like （愤怒地）; unfilmable share = lines with inner-monologue / time-skip / summary / emotion words and no dialogue marker. No episode headings found = counted as 1 episode. The diagnosis report re-checks each item.",
-startDiag:"Start diagnosis",save:"Save",upload:"Upload file",copyAll:"Copy full text",dlMd:"Download .md",dlMerged:"Download merged .md",dlZip:"Download project .zip",
+startDiag:"Start diagnosis",save:"Save",upload:"Upload file",copyAll:"Copy full text",dlMd:"Download .md",dlMerged:"Download merged .md",dlZip:"Download project .zip",exportFile:"Export file",exportMd:"Export file .md",exportTxt:"Export .txt",dlTxt:"Download .txt",exportEmpty:"The script is empty — paste or upload text before exporting",dlTxtOk:"Exported .txt file",
 need50:"At least 50 characters needed to diagnose",
 revNote1:"Two ways to take the revision: the merged .md is one full-text file; the project .zip unpacks to a “",revNote2:"_AI剧本” folder with 00 settings / 01 project card / 02 characters / 03 episode outline / 04 per-episode files / 05 merged full text / 06 diagnosis report.",
 revNoteParts:"The four parts were produced together with the rewrite.",revNoteDerive:"This revision has no separate four parts yet; packaging splits them out of the text automatically (synopsis→card, characters→bios, episode headings→outline).",
@@ -412,6 +606,10 @@ function humanColor(score){
 if(score>=70)return "var(--ok)";
 if(score>=55)return "var(--warn)";
 return "var(--accent)"}
+function humanBgColor(score){
+if(score>=70)return "var(--ok-bg)";
+if(score>=55)return "var(--warn-bg)";
+return "var(--accent-bg)"}
 var HUMAN_WEIGHTS=[20,20,20,15,15,10];
 function computeHumanScore(args){
 function clamp01(n){return Math.max(0,Math.min(1,n))}
@@ -534,7 +732,7 @@ unfilmableLines:unfilmableLines,totalLines:lines.length,
 unfilmableRatioEstimate:lines.length>0?round1(unfilmableLines/lines.length*100):0,
 humanScore:computeHumanScore({content:content,chars:chars,episodes:episodes,specificRefs:numericRefs+placeRefs,emotionTotal:emotionTotal,bracketTotal:bracketTags.length,dialogues:dialogues})};
 }
-function severityColor(sev){return sev==="重"?"var(--accent)":sev==="中"?"var(--warn)":"var(--ok)"}
+function severityColor(sev){return sev==="重"?"var(--accent-bg)":sev==="中"?"var(--warn-bg)":"var(--ok-bg)"}
 
 /* ===== 状态（浏览器本地） ===== */
 var LS_KEY="script-doctor-public-v1";
@@ -560,6 +758,79 @@ function ecgLine(cls,style){var pts="0,24 70,24 86,24 96,10 108,38 118,24 150,24
 return '<svg viewBox="0 0 320 48" preserveAspectRatio="none" class="'+cls+'" '+(style?'style="'+style+'"':'')+' aria-hidden="true"><polyline points="'+pts+'" fill="none" stroke="var(--ok)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.22"/><polyline class="ecg-path" points="'+pts+'" fill="none" stroke="var(--ok)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
 function emptyArt(){return '<svg viewBox="0 0 220 124" class="empty-art" aria-hidden="true"><circle cx="34" cy="26" r="4" fill="var(--warn)" opacity="0.6"/><circle cx="192" cy="92" r="5" fill="var(--ok)" opacity="0.5"/><circle cx="186" cy="20" r="3" fill="var(--accent)" opacity="0.55"/><g transform="rotate(2 112 62)"><rect x="72" y="12" width="80" height="100" rx="10" fill="var(--bg)" stroke="var(--border)" stroke-width="2"/><rect x="86" y="34" width="52" height="6" rx="3" fill="var(--border)"/><rect x="86" y="50" width="40" height="6" rx="3" fill="var(--border)"/><rect x="86" y="66" width="46" height="6" rx="3" fill="var(--accent)" opacity="0.45"/><rect x="86" y="82" width="30" height="6" rx="3" fill="var(--border)"/></g><circle cx="150" cy="28" r="16" fill="var(--accent)" stroke="var(--surface)" stroke-width="3"/><path d="M150 20v16M142 28h16" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/><circle cx="64" cy="80" r="25" fill="color-mix(in srgb,var(--surface) 70%,transparent)" stroke="var(--ok)" stroke-width="6"/><polyline points="48,80 58,80 63,70 69,90 74,80 82,80" fill="none" stroke="var(--ok)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><line x1="82" y1="98" x2="98" y2="114" stroke="var(--ok)" stroke-width="7" stroke-linecap="round"/></svg>'}
 
+
+/* ===== Lucide 线条图标（2px stroke）+ Sonner toast 控制 ===== */
+var ICON_PATHS={
+activity:'<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>',
+stethoscope:'<path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/>',
+database:'<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>',
+plus:'<path d="M5 12h14"/><path d="M12 5v14"/>',
+upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/>',
+download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+fileText:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+copy:'<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+clipboardCheck:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
+package:'<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73Z"/><path d="M12 22V12"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="m7.5 4.27 9 5.15"/>',
+save:'<path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/>',
+sparkles:'<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/>',
+check:'<path d="M20 6 9 17l-5-5"/>',
+circleCheck:'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+circleAlert:'<circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/>',
+x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+trash:'<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/>',
+play:'<polygon points="6 3 20 12 6 21 6 3"/>',
+pause:'<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',
+square:'<rect x="4" y="4" width="16" height="16" rx="2"/>',
+arrowLeftRight:'<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>',
+refresh:'<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+history:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>',
+bookOpen:'<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+chevronLeft:'<path d="m15 18-6-6 6-6"/>',
+chevronRight:'<path d="m9 18 6-6-6-6"/>',
+flask:'<path d="M10 2v6L4.5 18a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 8V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/>',
+clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+palette:'<circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>',
+layoutGrid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',
+bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+zap:'<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+ruler:'<path d="M21.3 8.7 15.3 2.7a1 1 0 0 0-1.4 0L2.7 13.9a1 1 0 0 0 0 1.4l6 6a1 1 0 0 0 1.4 0L21.3 10.1a1 1 0 0 0 0-1.4Z"/><path d="m7.5 10.5 2 2"/><path d="m10.5 7.5 2 2"/><path d="m13.5 4.5 2 2"/>'};
+function lucideIcon(name){return '<svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICON_PATHS[name]||"")+'</svg>'}
+var ACTION_ICONS={"new":"plus","upload-new":"upload","upload-replace":"upload","sample":"flask",
+"export-md":"download","dl-md":"download","dl-rev-md":"download","dl-diag-instr":"download","dl-rev-instr":"download",
+"export-txt":"fileText","copy-all":"copy","copy-diag-instr":"copy","copy-rev-instr":"copy",
+"dl-zip":"package","dl-rev-zip":"package","dl-submission":"package",
+"diagnose":"stethoscope","save":"save","revise":"sparkles","revise-again":"refresh","decline":"clock",
+"apply":"check","show-report":"clipboardCheck","make-rev":"clipboardCheck","open-rev":"bookOpen",
+"compare-toggle":"arrowLeftRight","compare-prev":"chevronLeft","compare-next":"chevronRight",
+"second-diag":"activity","restore":"history","del-inline":"trash","del-confirm":"trash","del-inline-confirm":"trash",
+"del-cancel":"x","del-inline-cancel":"x","del-entry":"x","notice-close":"x",
+"reader-play":"play","reader-resume":"play","reader-pause":"pause","reader-stop":"square"};
+function decorateIcons(root){
+var scope=root||document;
+scope.querySelectorAll("button[data-action]:not([data-iconed])").forEach(function(btn){
+btn.setAttribute("data-iconed","1");
+var action=btn.getAttribute("data-action"),name=ACTION_ICONS[action];
+if(action==="tab")name=btn.getAttribute("data-tab")==="sources"?"database":"stethoscope";
+if(!name)return;
+if(action==="del-entry"){btn.innerHTML=lucideIcon(name);return}
+var first=btn.firstChild;
+if(first&&first.nodeType===3)first.nodeValue=first.nodeValue.replace(/^\s*[＋+▶⏸←→]\s*/,"").replace(/\s*[→]\s*$/,"");
+if(action==="compare-next")btn.insertAdjacentHTML("beforeend",lucideIcon(name));
+else btn.insertAdjacentHTML("afterbegin",lucideIcon(name))})}
+var toastTimer=null;
+function dismissToast(){
+if(toastTimer){clearTimeout(toastTimer);toastTimer=null}
+var el=document.querySelector(".toast");
+state.notice="";noticeExportId=null;persist();
+if(!el)return;
+el.classList.add("leaving");
+setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},190)}
+function scheduleToastDismiss(){
+if(toastTimer){clearTimeout(toastTimer);toastTimer=null}
+var el=document.querySelector(".toast");
+if(!el||el.querySelector(".export-row"))return;
+toastTimer=setTimeout(dismissToast,8000)}
+
 /* ===== 数据来源页（与空间版同一内容） ===== */
 var OSS_TOOLS=[
 {name:"0xsline/short-drama",url:"https://github.com/0xsline/short-drama",license:"MIT",method:"借鉴：开篇黄金法则（前3–5秒、6种开场模板）、钩子5型（悬念/反转/情绪/信息/危机，连续3集同型警告）、合规三层与双层自检、反派动机与筹码。"},
@@ -577,11 +848,26 @@ var SOURCE_SECTIONS=[
 {title:"量化诊断指标 · 开源编剧技能蒸馏",source:"来源：上方开源工具清单（short-drama-factory / 0xsline/short-drama / 漫剧老李等）",items:["爽点 ≥3/集优秀、2 合格、≤1 不合格；打脸反派 ≥1 次/集。","具体指代 ≥5 处/集，<2 处为 AI 腔；潜台词 ≥2 处/集优秀，0 处直白。","感叹号密度 >3/千字为 AI 腔，<1 接近真人；台词单句 ≤15 字（语速 3.5–5 字/秒）。","每集前情钩 + 结尾钩各 1 处；3 秒钩子 + 每 15 秒微循环（压力→应对→转折）。","付费卡点参考：第 10–15 / 28–32 / 55–58 集，断在反击前 0.5 秒，付费后即时兑现。"]},
 {title:"三大病 · 编辑拒 AI 稿实务",source:"来源：短剧编剧博主实务总结（编辑拒 AI 稿三大问题）",items:["病一「没画面」：剧情简介代替场景，心理描写、时间跳跃一笔带过。逐段判可拍/不可拍。","病二「情绪词堆砌」：崩溃、心如刀割等标签代替表演。词表扫描 + 每千字密度。","病三「爽点不够狠」：反击温和、对方没代价、没围观反应。逐集定位爽点与代价。"]},
 {title:"本地预检工具怎么算",source:"页面内实时计算，生成诊断指令时同步带给 AI 复核",items:["单集平均字数 = 全文字数 ÷ 识别到的集数（未识别按 1 集）。","台词字数估算：按「角色：台词」行与引号内文字计，再除以集数。","具体指代：数字+单位（元/万/次/岁…）与具体地点词（医院/派出所/小卖部…）计数。","台词超 15 字：台词按句切分后逐句计数。估算与逐集精诊有出入时，以报告为准。","真人感估算：具体指代按处/集、潜台词按标记词/集、指纹按各角色句长与语气词率离散度+口头禅、小动作词表 vs 情绪词+括号标签、不完美按停顿口语标记+句长参差、生活气按生活词+物价/集；未识别集数时按约1200字折算1集。"]},{title:"真人感评分 · 六维加权口径",source:"依据：编剧实务（具体指代/潜台词/语言指纹/小动作/不完美台词/生活气）+ 开源工具量化阈值蒸馏；权重与分级为本工具口径，经验值",items:["总分 0–100，六维加权：具体指代密度 20% / 潜台词 20% / 语言指纹差异 20% / 小动作代替情绪词 15% / 不完美台词 15% / 生活气 10%。","分级：≥85 真人感强 · 70–84 合格 · 55–69 AI味明显 · <55 重症。指标面板总分旁的分级徽章、报告评分卡、复测对比都用这套分级。","具体指代：人名/地名/物名/数字/物价，≥5 处/集达标、8 处/集满分——不说「他很穷」，说「口袋里就剩三块二」。","潜台词：嘴上说 A、实际传 B、观众 get 到 C；第三物承载、答非所问、言行不一致（嘴上没事手在抖），≥2 处/集优秀。","语言指纹：遮名测试能否分辨谁在说；每人句长/口头禅/用词层/语气位不同，全员一个腔为重症。","小动作代替情绪词：摔杯子、手抖、把杯子放下又拿起，代替崩溃/心如刀割与（愤怒地）括号标签。","不完美台词：真人会停顿、口语填充、说错改口、答非所问、长短句参差；台词全程整齐排比是 AI 腔，但关键信息句仍须清楚。","生活气：地名、物价、方言词、时代物件、行当细节（赶集/份子钱/赊账/搪瓷缸子）。","三处分数别混：指标面板是本地估算（词表+台词统计，编辑实时更新）；诊断报告是正式分（逐维证据引用集数原句，与估算差>15 分须说明）；修改版生成后自动本地复测，显示改前→改后逐维对比，正式分以对修改版再诊断为准。","改写强制按六维提升：目标总分 ≥85、至少 ≥70、任一维 ≥60，原稿最拖后腿的维度优先补，自检清单逐维自评。","反机械原则：指标是事后体检不是写作公式。改写先入戏站在人物处境写，禁止硬凑指代、统一加语气词、全员同种口语化；允许留白、答非所问、说一半停住。标准是读出声像不像真人，灵活优先于达标——分数与真实冲突时保真实。"]},{title:"爆款对标 · 多平台口径 · 历史趋势",source:"内置经验基准与口径，非平台官方数据；正式判断以诊断报告为准",items:["爆款对标：逆袭爽剧/甜宠/家庭伦理/悬疑四类内置基准（真人感总分与六维、单集/台词字数、指代、感叹号、情绪词、不可拍占比），逐项对比条看差在哪。","多平台口径：红果/抖音/快手/微信小程序剧阈值不同（单集字数、台词字数、钩子秒数、爽点密度、卡点位置），切换目标平台，指标面板、诊断与改写指令口径随之变。","历史趋势：每次诊断存档，真人感与三病严重度合计画成曲线（85/70/55 分级线），点存档可回看当次报告。","改前改后并排对比逐集切换、行级差异高亮；修改版生成后自动二次复检（指标+真人感改前→改后），也可一键生成正式二次诊断指令。","投稿包一键下载：投稿说明+剧情简介+人物小传+前三集+分集大纲；台词朗读试听用浏览器语音合成逐集念台词并估时长。"]}];
+
+var UI_STACK=[
+{icon:"palette",name:"Taste Skill + UI UX Pro Max · 审美规范",nameEn:"Taste Skill + UI UX Pro Max · Design standards",desc:"暖纸底、红十字主色、衬线标题配无衬线正文；配色、字号层级、间距、圆角、阴影统一成一套变量，去模板感。",descEn:"Warm paper, red-cross primary, serif headings with sans body; colour, type scale, spacing, radius and shadows unified into one token set — no template feel."},
+{icon:"layoutGrid",name:"shadcn/ui + Radix · 组件质感",nameEn:"shadcn/ui + Radix · Component quality",desc:"按钮、标签页、输入框、下拉、弹窗、徽章同一套边框/圆角/悬停/按下/焦点环；触摸目标不小于 40px，弹窗支持 Esc 关闭与焦点管理。",descEn:"Buttons, tabs, inputs, selects, dialog and badges share one border/radius/hover/press/focus-ring system; touch targets at least 40px, dialog supports Esc and focus management."},
+{icon:"sparkles",name:"Lucide · 线条图标",nameEn:"Lucide · Line icons",desc:"主要按钮配 2px 线条图标（诊断、导出、复制、上传、朗读等），不用 emoji 当图标。",descEn:"Main buttons carry 2px line icons (diagnose, export, copy, upload, read aloud) — no emoji as icons."},
+{icon:"bell",name:"Sonner · 轻提示 toast",nameEn:"Sonner · Toasts",desc:"操作结果改成底部 toast，成功与提醒分色；带导出按钮时不自动消失，可手动关闭。",descEn:"Results show as bottom toasts, success and warning colour-coded; toasts with export buttons stay until dismissed."},
+{icon:"zap",name:"Motion + Emil Kowalski · 微交互",nameEn:"Motion + Emil Kowalski · Micro-interactions",desc:"按下回弹、标签切换、toast 与弹窗入场用克制的缓动曲线；系统开启「减少动态效果」时自动停用动画。",descEn:"Press rebound, tab switching, toast and dialog entrances use restrained easing curves; animations switch off with reduced-motion."},
+{icon:"ruler",name:"Impeccable · 验收标准",nameEn:"Impeccable · Quality bar",desc:"对比度、视觉层级、手机无横向溢出、深色模式、中英文切换逐项检查。",descEn:"Contrast, hierarchy, no horizontal overflow on phones, dark mode and zh/en switching checked item by item."}];
+function uiStackHtml(){
+var en=state.lang==="en";
+var h='<section class="card pad"><h2 class="font-display">'+(en?"Interface components · Frontend UI Studio (installed on this page)":"界面组件 · 前端 UI 工作室（已装进本页）")+'</h2>'+
+'<p class="src">'+(en?"Picked from the 15 repos in the Frontend UI Studio, the ones that fit the Doctor are applied to this page; Playwright / Storybook / Penpot are testing and prototyping tools and do not ship in the page itself. This is a single-file static page, so components are implemented in native CSS/JS to those standards — no React runtime, features and local data unchanged.":"从「前端 UI 工作室」15 个仓库里挑了适合医生的几样落到画面上；Playwright / Storybook / Penpot 是验收与原型工具，不进页面本身。本页是单文件静态页，组件按上述规范以原生 CSS/JS 实现，不引入 React 运行时，功能与本地数据不变。")+'</p><div class="ui-stack">';
+UI_STACK.forEach(function(x){h+='<div class="ui-item"><b>'+lucideIcon(x.icon)+esc(en?x.nameEn:x.name)+'</b><p>'+esc(en?x.descEn:x.desc)+'</p></div>'});
+return h+'</div></section>'}
 function sourcesHtml(){
 var h='<div class="space-y4 sources"><p class="sources-intro">'+esc(t("sourcesIntro"))+'</p>';
 h+='<section class="card pad"><h2 class="font-display">'+esc(t("ossT"))+'</h2><p class="src">'+esc(t("ossSub"))+'</p><ul class="oss">';
 OSS_TOOLS.forEach(function(x){h+='<li><p style="margin:0;font-size:14px"><a href="'+x.url+'" target="_blank" rel="noreferrer">'+esc(x.name)+'</a><span class="license-chip lic">'+esc(x.license)+'</span></p><p>'+esc(x.method)+'</p></li>'});
 h+='</ul><p class="small-note">'+esc(t("ossExtra"))+'</p></section>';
+h+=uiStackHtml();
 SOURCE_SECTIONS.forEach(function(sec){
 h+='<section class="card pad"><h2 class="font-display">'+esc(sec.title)+'</h2><p class="src">'+esc(sec.source)+'</p><ul class="src-list">';
 sec.items.forEach(function(it){h+='<li><i></i><span>'+esc(it)+'</span></li>'});
@@ -1306,13 +1592,26 @@ end.setUint32(12,centralSize,true);end.setUint32(16,offset,true);
 return new Blob(chunks.concat(central,[new Uint8Array(end.buffer)]),{type:"application/zip"})})}
 function downloadBlob(blob,filename){
 var url=URL.createObjectURL(blob),a=document.createElement("a");
-a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+a.href=url;a.download=filename;a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
 setTimeout(function(){URL.revokeObjectURL(url)},5000)}
+function shareOrDownload(blob,filename,onDone){
+var done=function(ok){if(onDone)onDone(ok)};
+try{
+var isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+if(isIOS&&navigator.share&&navigator.canShare&&typeof File!=="undefined"){
+var file=new File([blob],filename,{type:blob.type||"application/octet-stream"});
+if(navigator.canShare({files:[file]})){
+navigator.share({files:[file],title:filename}).then(function(){done(true)}).catch(function(err){
+if(err&&err.name==="AbortError"){done(false);return}
+downloadBlob(blob,filename);done(true)});
+return}}}
+catch(e){}
+downloadBlob(blob,filename);done(true)}
 
 /* ===== 渲染（与空间版同一画面） ===== */
 function metricCard(name,value,unit,threshold,ok){
 return '<div class="metric-card metric '+(ok?"metric-ok":"metric-bad")+'"><div class="top"><p class="name">'+esc(name)+'</p>'+
-'<span class="badge tag" style="background:'+(ok?"var(--ok)":"var(--accent)")+'">'+esc(ok?t("pass"):t("fail"))+'</span></div>'+
+'<span class="badge tag" style="background:'+(ok?"var(--ok-bg)":"var(--accent-bg)")+'">'+esc(ok?t("pass"):t("fail"))+'</span></div>'+
 '<p class="val"><b style="color:'+(ok?"var(--ok)":"var(--accent)")+'">'+esc(value)+'</b><span>'+esc(unit)+'</span></p>'+
 '<p class="thr">'+esc(t("threshold"))+' '+esc(threshold)+'</p></div>'}
 function humanBarsHtml(dimensions){
@@ -1329,7 +1628,7 @@ function humanCardHtml(hs,estimate){
 var h='<div class="human-card metric-card"><div class="human-top"><p class="ht">真人感评分</p>'+
 '<p style="margin:0"><span class="human-num" style="color:'+humanColor(hs.score)+'">'+Math.round(hs.score)+'</span>'+
 '<span style="margin-left:4px;font-size:12px;color:var(--dim)">/ 100'+(estimate?" 本地估算":"")+'</span></p>'+
-'<span class="badge grade-badge" style="background:'+humanColor(hs.score)+'">'+esc(hs.grade)+'</span>'+
+'<span class="badge grade-badge" style="background:'+humanBgColor(hs.score)+'">'+esc(hs.grade)+'</span>'+
 '<span style="font-size:12px;color:var(--dim)">≥85 强 · 70–84 合格 · 55–69 AI味明显 · &lt;55 重症</span></div>';
 if(hs.verdict)h+='<p style="margin:6px 0 0;font-size:14px;line-height:1.65">'+esc(hs.verdict)+'</p>';
 h+=humanBarsHtml(hs.dimensions);
@@ -1363,7 +1662,7 @@ if(!body||!body.trim())return "";
 return '<div class="inset-panel rsection"><b>'+esc(title)+'</b><p>'+esc(body)+'</p></div>'}
 function findingHtml(f,i,diag){
 var applied=diag.applied.indexOf(i)>=0;
-var prioColor=f.priority==="P0"?"var(--accent)":f.priority==="P1"?"var(--warn)":"var(--ok)";
+var prioColor=f.priority==="P0"?"var(--accent-bg)":f.priority==="P1"?"var(--warn-bg)":"var(--ok-bg)";
 var prioLabel=f.priority==="P0"?t("p0"):f.priority==="P1"?t("p1"):t("p2");
 var h='<article class="card finding'+(f.isTop?" top":"")+'"><div class="fh"><span class="loc">'+(i+1)+'. '+esc(f.location)+'</span>'+
 '<span class="disease-chip chip">'+esc(DISEASE_NAMES[f.disease]||("病"+f.disease))+'</span>'+
@@ -1389,6 +1688,8 @@ if(ns)h+='<div class="compare-wrap" data-compare-key="ask" style="margin-top:12p
 h+='<div class="row"><button type="button" class="btn-primary pill-btn big" data-action="open-rev" data-id="'+rev.newScriptId+'">'+esc(t("openRev"))+'</button>'+
 '<button type="button" class="btn-ok pill-btn big" data-action="dl-rev-zip" data-id="'+rev.newScriptId+'">'+esc(t("dlZip"))+'</button>'+
 '<button type="button" class="btn-ghost ghost-border pill-btn" data-action="dl-rev-md" data-id="'+rev.newScriptId+'">'+esc(t("dlMerged"))+'</button>'+
+'<button type="button" class="btn-ghost ghost-border pill-btn" data-action="export-txt" data-id="'+rev.newScriptId+'">'+esc(t("exportTxt"))+'</button>'+
+'<button type="button" class="btn-ghost ghost-border pill-btn" data-action="copy-all" data-id="'+rev.newScriptId+'">'+esc(t("copyAll"))+'</button>'+
 '<button type="button" class="btn-ghost ghost-border pill-btn" data-action="compare-toggle">'+esc(compareOpenAsk?t("compareClose"):t("compareToggle"))+'</button>'+
 '<button type="button" class="btn-ghost accent-outline pill-btn" data-action="second-diag" data-id="'+rev.newScriptId+'">'+esc(t("secondDiag"))+'</button>'+
 '<button type="button" class="btn-ghost ghost-border pill-btn" data-action="revise-again">'+esc(t("againRev"))+'</button></div>';
@@ -1422,7 +1723,7 @@ var h='<div class="inset-panel compare-panel"><p style="font-size:14px;font-weig
 h+='<div class="human-top" style="margin-top:8px"><span style="font-size:14px;color:var(--dim)">改前 <span style="font-size:20px;font-weight:700;color:'+humanColor(before.score)+'">'+before.score+'</span> '+esc(before.grade)+'</span>'+
 '<span aria-hidden="true" style="color:var(--dim)">→</span>'+
 '<span style="font-size:14px">改后 <span style="font-size:20px;font-weight:700;color:'+humanColor(after.score)+'">'+after.score+'</span> '+esc(after.grade)+'</span>'+
-'<span class="badge delta-badge" style="background:'+(delta>=0?"var(--ok)":"var(--accent)")+'">'+(delta>=0?"+"+delta:delta)+'</span></div>';
+'<span class="badge delta-badge" style="background:'+(delta>=0?"var(--ok-bg)":"var(--accent-bg)")+'">'+(delta>=0?"+"+delta:delta)+'</span></div>';
 after.dimensions.forEach(function(d,i){
 var bd=before.dimensions[i],dd=bd?Math.round(d.score)-Math.round(bd.score):0;
 h+='<div class="cmp-dim"><span class="nm">'+esc(d.name)+'</span><span class="vv">'+(bd?Math.round(bd.score):"—")+' → '+Math.round(d.score)+'</span>'+
@@ -1542,11 +1843,11 @@ function readerSupported(){return typeof window!=="undefined"&&"speechSynthesis"
 function readerControlsHtml(){
 var h="";
 if(readerPlaying<0){
-h+='<button type="button" class="btn-primary pill-btn bold" data-action="reader-play"'+(readerLines.length===0?' disabled style="opacity:.4"':"")+'>▶ 朗读本集台词</button>';
+h+='<button type="button" class="btn-primary pill-btn bold" data-action="reader-play"'+(readerLines.length===0?' disabled style="opacity:.4"':"")+'>朗读本集台词</button>';
 }else if(readerPaused){
-h+='<button type="button" class="btn-primary pill-btn bold" data-action="reader-resume">▶ 继续</button>';
+h+='<button type="button" class="btn-primary pill-btn bold" data-action="reader-resume">继续</button>';
 }else{
-h+='<button type="button" class="btn-primary pill-btn bold" data-action="reader-pause">⏸ 暂停</button>'}
+h+='<button type="button" class="btn-primary pill-btn bold" data-action="reader-pause">暂停</button>'}
 if(readerPlaying>=0)h+='<button type="button" class="btn-ghost ghost-border pill-btn" data-action="reader-stop">停止</button>';
 h+='<select aria-label="朗读语速" class="field sel-pill big" data-change="reader-rate">'+
 '<option value="0.85"'+(readerRate===0.85?" selected":"")+'>慢速</option>'+
@@ -1705,7 +2006,7 @@ h+='</div>';
 if(r.metrics.humanScore)h+='<div style="margin-top:8px">'+humanCardHtml(r.metrics.humanScore,false)+'</div>';
 else h+='<p class="small-note">这份报告生成时还没有真人感评分；指标面板有本地估算分，重新诊断可得正式六维分与证据。</p>';
 h+='<div class="pcounts">';
-[["P0","var(--accent)",t("p0")],["P1","var(--warn)",t("p1")],["P2","var(--ok)",t("p2")]].forEach(function(x){
+[["P0","var(--accent-bg)",t("p0")],["P1","var(--warn-bg)",t("p1")],["P2","var(--ok-bg)",t("p2")]].forEach(function(x){
 var n=r.findings.filter(function(f){return f.priority===x[0]}).length;
 h+='<span class="badge" style="background:'+x[1]+'">'+esc(x[2])+' ×'+n+'</span>'});
 h+='</div><div class="three"><div><b>'+esc(r.metrics.unfilmableRatio)+'</b><span>'+esc(t("unfilmable"))+'</span></div>'+
@@ -1753,7 +2054,8 @@ h+='<div class="actions">'+
 '<button type="button" id="btnSave" class="btn-ghost ghost-border pill-btn" data-action="save">'+esc(t("save"))+'</button>'+
 '<button type="button" class="btn-ghost ghost-border pill-btn" data-action="upload-replace">'+esc(t("upload"))+'</button>'+
 '<button type="button" class="btn-ghost ghost-border pill-btn" data-action="copy-all">'+esc(t("copyAll"))+'</button>'+
-'<button type="button" class="btn-ghost ghost-border pill-btn" data-action="dl-md">'+esc(rev?t("dlMerged"):t("dlMd"))+'</button>';
+'<button type="button" class="btn-ghost ghost-border pill-btn" data-action="dl-md">'+esc(rev?t("dlMerged"):t("dlMd"))+'</button>'+
+'<button type="button" class="btn-ghost ghost-border pill-btn" data-action="export-txt">'+esc(t("dlTxt"))+'</button>';
 if(rev)h+='<button type="button" class="btn-ok pill-btn bold" data-action="dl-zip">'+esc(t("dlZip"))+'</button>';
 h+='<button type="button" class="btn-ghost accent-outline pill-btn" data-action="dl-submission">'+esc(t("submissionZip"))+'</button>';
 h+='</div><p class="small-note" id="need50"></p>';
@@ -1813,7 +2115,14 @@ h+='<nav class="toprow" aria-label="页面切换"><div class="tabs">'+
 '<button type="button" class="'+(state.lang==="en"?"on":"")+'" data-action="lang" data-lang="en">English</button></span></nav>';
 if(state.tab==="sources"){h+=sourcesHtml()}
 else{
-if(state.notice)h+='<p role="status" class="notice-bar notice">'+esc(state.notice)+'</p>';
+if(state.notice){
+var toastWarn=/失败|为空|至少|先把|找不到|错误|fail|empty|at least/i.test(state.notice);
+h+='<div role="status" class="toast'+(toastWarn?" toast-warn":"")+'"><span class="toast-icon">'+lucideIcon(toastWarn?"circleAlert":"circleCheck")+'</span><div class="toast-body"><p class="toast-msg">'+esc(state.notice)+'</p>';
+var noticeTarget=null;
+if(noticeExportId)state.scripts.forEach(function(x){if(x.id===noticeExportId)noticeTarget=x});
+if(noticeTarget)h+='<div class="export-row">'+exportButtonsHtml(noticeTarget.id,isRevisionScript(noticeTarget))+
+'<button type="button" class="btn-ghost accent-outline pill-btn" data-action="dl-submission" data-id="'+noticeTarget.id+'">'+esc(t("submissionZip"))+'</button></div>';
+h+='</div><button type="button" class="toast-close" data-action="notice-close" aria-label="'+(state.lang==="en"?"Dismiss":"关闭提示")+'"></button></div>'}
 h+='<div class="entries">';
 state.scripts.forEach(function(x){
 var on=s&&x.id===s.id,v=latestVerdict(x);
@@ -1822,6 +2131,9 @@ h+='<span class="entry '+(on?"chip-active":"chip-idle")+'"><button type="button"
 h+='<button type="button" class="btn-ghost dashed-btn" data-action="new">'+esc(t("newScript"))+'</button>'+
 '<button type="button" class="btn-ghost dashed-btn" data-action="upload-new">'+esc(t("uploadNew"))+'</button>'+
 '<button type="button" class="btn-ghost dashed-btn" data-action="sample">'+esc(t("sampleBtn"))+'</button></div>';
+if(s)h+='<div class="card export-bar">'+
+exportButtonsHtml(null,isRevisionScript(s),t("exportMd"))+
+'<button type="button" class="btn-ghost accent-outline pill-btn" data-action="dl-submission">'+esc(t("submissionZip"))+'</button></div>';
 if(!s){
 h+='<div class="card empty">'+emptyArt()+'<h2 class="font-display">'+esc(t("emptyT"))+'</h2><p>'+esc(t("emptyP"))+'</p>'+
 '<div class="row"><button type="button" class="btn-primary pill-btn bold" data-action="upload-new">'+esc(t("uploadFile"))+'</button>'+
@@ -1836,6 +2148,8 @@ h+='<div class="modal-wrap" data-action="modal-bg"><div role="alertdialog" aria-
 '<button type="button" class="btn-primary bold" data-action="del-confirm">'+esc(t("confirmDel"))+'</button></div></div></div>';
 }
 $("app").innerHTML=h;
+decorateIcons($("app"));
+scheduleToastDismiss();
 bindEditor();
 persist()}
 function editorValues(s){
@@ -1857,7 +2171,8 @@ function bindEditor(){
 ["fTitle","fPlatform","fContent"].forEach(function(id){
 var el=$(id);if(el){el.addEventListener("input",refreshEditorMeta);el.addEventListener("change",refreshEditorMeta)}});
 refreshEditorMeta()}
-function notice(msg){state.notice=msg;render()}
+var noticeExportId=null;
+function notice(msg,exportId){state.notice=msg;noticeExportId=exportId||null;render()}
 function copyText(text,okMsg){
 function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
 document.body.appendChild(ta);ta.select();
@@ -1873,17 +2188,28 @@ if(v.title!==s.title||v.platform!==s.platform||v.content!==s.content){
 s.title=v.title.trim()||t("untitled");s.platform=v.platform;s.content=v.content;
 pushVersion(s,note||t("manualEdit"))}
 return s}
-function downloadMerged(s){
-downloadBlob(new Blob([s.content],{type:"text/markdown;charset=utf-8"}),sanitizeFileName(s.title)+".md");
-notice(t("dlMergedOk"))}
+function downloadExport(target,ext){
+var content=target.content||"";
+if(!content.trim()){notice(t("exportEmpty"));return}
+var body=ext==="txt"?"\uFEFF"+content:content;
+shareOrDownload(new Blob([body],{type:"text/plain;charset=utf-8"}),sanitizeFileName(target.title||t("untitled"))+"."+ext,function(ok){
+if(ok)notice(ext==="txt"?t("dlTxtOk"):t("dlMergedOk"),target.id||(activeScript()&&activeScript().id))})}
+function exportButtonsHtml(targetId,isRev,mainLabel){
+var idAttr=targetId?' data-id="'+targetId+'"':"";
+var h='<button type="button" class="btn-ok pill-btn export-main" data-action="export-md"'+idAttr+'>'+esc(mainLabel||t("exportFile"))+'</button>'+
+'<button type="button" class="btn-ghost ghost-border pill-btn" data-action="export-txt"'+idAttr+'>'+esc(t("exportTxt"))+'</button>'+
+'<button type="button" class="btn-ghost ghost-border pill-btn" data-action="copy-all"'+idAttr+'>'+esc(t("copyAll"))+'</button>';
+if(isRev)h+='<button type="button" class="btn-ghost ghost-border pill-btn" data-action="dl-rev-zip"'+idAttr+'>'+esc(t("dlZip"))+'</button>';
+return h}
+function downloadMerged(s){downloadExport(s,"md")}
 function downloadZip(s,report){
 var pkg=buildPackageFiles({title:s.title,platform:s.platform,content:s.content,parts:s.packageParts,report:report||s.sourceReport});
 createZipBlob(pkg.files).then(function(blob){
-downloadBlob(blob,pkg.folder+".zip");
-notice(t("dlZipOk1")+pkg.folder+".zip"+t("dlZipOk2")+(pkg.episodeCount>0?"（"+pkg.episodeCount+" "+t("episodesUnit")+"）":"")+t("dlZipOk3"));
+shareOrDownload(blob,pkg.folder+".zip",function(ok){
+if(ok)notice(t("dlZipOk1")+pkg.folder+".zip"+t("dlZipOk2")+(pkg.episodeCount>0?"（"+pkg.episodeCount+" "+t("episodesUnit")+"）":"")+t("dlZipOk3"),s.id||(activeScript()&&activeScript().id))});
 }).catch(function(err){notice(t("packFail")+(err&&err.message?err.message:"")+t("packFail2"))})}
 function downloadSubmission(s){
-var v=editorValues(s);
+var v=(s.id&&activeScript()&&s.id!==activeScript().id)?{title:s.title,platform:s.platform,content:s.content}:editorValues(s);
 var pre=localPrecheck(v.content);
 var src=sourceScriptFor(s);
 var humanNote=src
@@ -1893,8 +2219,8 @@ var verdictNote=s.sourceReport?"源诊断过稿判断："+s.sourceReport.verdict
 try{
 var pkg=buildSubmissionFiles({title:v.title||s.title,platform:v.platform,content:v.content,parts:s.packageParts,extraNote:[humanNote,verdictNote].filter(Boolean).join("\n")});
 createZipBlob(pkg.files).then(function(blob){
-downloadBlob(blob,pkg.folder+".zip");
-notice(t("submissionOk1")+pkg.folder+".zip"+t("submissionOk2"));
+shareOrDownload(blob,pkg.folder+".zip",function(ok){
+if(ok)notice(t("submissionOk1")+pkg.folder+".zip"+t("submissionOk2"),s.id)});
 }).catch(function(err){notice(t("submissionFail")+(err&&err.message?err.message:""))});
 }catch(err){notice(t("submissionFail")+(err&&err.message?err.message:""))}}
 function currentDiag(s){
@@ -1906,6 +2232,7 @@ return found||s.diagnoses[0]||null}
 document.addEventListener("click",function(ev){
 var el=ev.target.closest("[data-action]");if(!el)return;
 var action=el.getAttribute("data-action"),s=activeScript();
+if(action==="notice-close"){dismissToast();return}
 if(action==="tab"){state.tab=el.getAttribute("data-tab");render();return}
 if(action==="lang"){state.lang=el.getAttribute("data-lang");render();return}
 if(action==="new"){
@@ -1923,7 +2250,9 @@ if(action==="del-entry"){
 var id=el.getAttribute("data-id"),target=null;
 state.scripts.forEach(function(x){if(x.id===id)target=x});
 if(target)pendingDelete={id:target.id,title:target.title};
-render();return}
+render();
+var cancelBtn=document.querySelector('[data-action="del-cancel"]');if(cancelBtn)cancelBtn.focus();
+return}
 if(action==="del-cancel"){pendingDelete=null;render();return}
 if(action==="modal-bg"){if(ev.target===el){pendingDelete=null;render()}return}
 if(action==="del-confirm"){
@@ -1933,9 +2262,17 @@ state.scripts=state.scripts.filter(function(x){return x.id!==delId});
 if(state.selectedId===delId)state.selectedId=state.scripts[0]?state.scripts[0].id:null;
 viewDiagnosisId=null;notice(t("deleted"));return}
 if(!s)return;
-if(action==="save"){saveEditor(t("manualEdit"));notice(t("saved"));return}
+if(action==="save"){saveEditor(t("manualEdit"));notice(t("saved"),s.id);return}
 if(action==="upload-replace"){$("fileReplace").click();return}
-if(action==="copy-all"){copyText(editorValues(s).content,t("copiedAll"));return}
+if(action==="export-md"||action==="export-txt"){
+var exportId=el.getAttribute("data-id"),exportTarget=null;
+if(exportId)state.scripts.forEach(function(x){if(x.id===exportId)exportTarget=x});
+if(!exportTarget){var evv=editorValues(s);exportTarget={id:s.id,title:evv.title||s.title,content:evv.content}}
+downloadExport(exportTarget,action==="export-txt"?"txt":"md");return}
+if(action==="copy-all"){
+var copyId=el.getAttribute("data-id"),copyTarget=null;
+if(copyId)state.scripts.forEach(function(x){if(x.id===copyId)copyTarget=x});
+copyText(copyTarget?copyTarget.content:editorValues(s).content,t("copiedAll"));return}
 if(action==="dl-md"){var v1=editorValues(s);downloadMerged({title:v1.title||s.title,content:v1.content});return}
 if(action==="dl-zip"){var v2=editorValues(s);
 downloadZip({title:v2.title||s.title,platform:v2.platform,content:v2.content,packageParts:s.packageParts,sourceReport:s.sourceReport});return}
@@ -1948,7 +2285,7 @@ var di=$("diagInstr");if(di){di.scrollIntoView({behavior:"smooth",block:"center"
 return}
 if(action==="copy-diag-instr"){if(s.pendingDiagnosis)copyText(s.pendingDiagnosis.instruction,t("instrCopied"));return}
 if(action==="dl-diag-instr"){
-if(s.pendingDiagnosis){downloadBlob(new Blob([s.pendingDiagnosis.instruction],{type:"text/markdown;charset=utf-8"}),sanitizeFileName(s.title)+"-诊断指令.md")}
+if(s.pendingDiagnosis){shareOrDownload(new Blob([s.pendingDiagnosis.instruction],{type:"text/markdown;charset=utf-8"}),sanitizeFileName(s.title)+"-诊断指令.md")}
 return}
 if(action==="show-report"){
 var ta=$("reportPaste"),text=ta?ta.value.trim():"";
@@ -1972,7 +2309,7 @@ if(!found){notice(t("appliedFail"));return}
 s.content=s.content.slice(0,found.start)+f.rewrite+s.content.slice(found.end);
 pushVersion(s,t("applyNote"));
 diag2.applied.push(idx);
-notice(t("appliedOk"));return}
+notice(t("appliedOk"),s.id);return}
 if(action==="decline"){
 var d3=currentDiag(s);if(d3)d3.revision={status:"declined"};render();return}
 if(action==="revise"||action==="revise-again"){
@@ -1985,7 +2322,7 @@ if(action==="copy-rev-instr"){
 var d5=currentDiag(s);if(d5&&d5.revision)copyText(d5.revision.instruction||"",t("revInstrCopied"));return}
 if(action==="dl-rev-instr"){
 var d6=currentDiag(s);
-if(d6&&d6.revision)downloadBlob(new Blob([d6.revision.instruction||""],{type:"text/markdown;charset=utf-8"}),sanitizeFileName(s.title)+"-改写指令.md");
+if(d6&&d6.revision)shareOrDownload(new Blob([d6.revision.instruction||""],{type:"text/markdown;charset=utf-8"}),sanitizeFileName(s.title)+"-改写指令.md");
 return}
 if(action==="make-rev"){
 var d7=currentDiag(s);if(!d7)return;
@@ -2004,16 +2341,19 @@ revScript.sourceId=s.id;revScript.sourceTitle=s.title;
 var at=state.scripts.indexOf(s);
 state.scripts.splice(at,0,revScript);
 d7.revision={status:"done",newScriptId:revScript.id};
-notice(t("revMade")+revTitle+t("revMade2"));return}
+notice(t("revMade")+revTitle+t("revMade2"),revScript.id);return}
 if(action==="open-rev"){state.selectedId=el.getAttribute("data-id");viewDiagnosisId=null;state.notice="";render();window.scrollTo(0,0);return}
 if(action==="dl-rev-md"||action==="dl-rev-zip"){
 var rid=el.getAttribute("data-id"),rs=null;
-state.scripts.forEach(function(x){if(x.id===rid)rs=x});
-if(!rs)return;
+if(rid)state.scripts.forEach(function(x){if(x.id===rid)rs=x});
+if(!rs)rs=s;
 if(action==="dl-rev-md")downloadMerged(rs);
 else{var d8=currentDiag(s);downloadZip(rs,d8?d8.report:null)}
 return}
-if(action==="dl-submission"){downloadSubmission(s);return}
+if(action==="dl-submission"){
+var subId=el.getAttribute("data-id"),subTarget=null;
+if(subId)state.scripts.forEach(function(x){if(x.id===subId)subTarget=x});
+downloadSubmission(subTarget||s);return}
 if(action==="compare-toggle"){
 compareOpenAsk=!compareOpenAsk;
 var wrap=document.querySelector('[data-compare-key="ask"]');
@@ -2056,6 +2396,16 @@ state.scripts=state.scripts.filter(function(x){return x.id!==s.id});
 state.selectedId=state.scripts[0]?state.scripts[0].id:null;viewDiagnosisId=null;
 notice(t("deleted"));return}
 });
+document.addEventListener("keydown",function(ev){
+if(ev.key==="Escape"){
+if(pendingDelete){pendingDelete=null;render();return}
+if(document.querySelector(".toast")){dismissToast();return}}
+if(ev.key==="Tab"&&pendingDelete){
+var btns=document.querySelectorAll(".modal .row button");
+if(btns.length===2){
+var first=btns[0],last=btns[1];
+if(ev.shiftKey&&document.activeElement===first){ev.preventDefault();last.focus()}
+else if(!ev.shiftKey&&document.activeElement===last){ev.preventDefault();first.focus()}}}});
 document.addEventListener("change",function(ev){
 var el=ev.target.closest("[data-change]");if(!el)return;
 var kind=el.getAttribute("data-change");
@@ -2092,10 +2442,11 @@ var ti=$("fTitle");
 if(ti&&(!ti.value||ti.value===t("untitled")||ti.value==="未命名剧本"))ti.value=file.name.replace(/\.[^.]+$/,"")||ti.value;
 refreshEditorMeta();
 state.notice=t("loaded1")+file.name.replace(/\.[^.]+$/,"")+t("loaded2")+text.replace(/\s/g,"").length+t("loadedReplace");
-var nb=document.querySelector(".notice-bar");
-if(nb)nb.textContent=state.notice;
+var nb=document.querySelector(".toast-msg");
+if(nb){nb.textContent=state.notice;var er=document.querySelector(".toast .export-row");if(er)er.remove();scheduleToastDismiss();persist()}
 else render(),setTimeout(function(){var c2=$("fContent");if(c2)c2.value=text;refreshEditorMeta()},0);
 }).catch(function(err){notice(err&&err.message?err.message:"文件读取失败")})});
+if(window.MutationObserver){var appEl=$("app");new MutationObserver(function(){decorateIcons(appEl)}).observe(appEl,{childList:true,subtree:true})}
 render();
 
 </script>
